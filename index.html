@@ -5,251 +5,216 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>海安補助案｜查核點進度追蹤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#161413);--ink:light-dark(#151515,#f4f1ee);--mut:light-dark(#5d5955,#b5aea8);--line:light-dark(#dcd7d2,#3a3633);--soft:light-dark(#f6f3f0,#211e1c);
---late:light-dark(#b3001b,#ff8a8a);--latebg:#b3001b;--latefg:#fff;
---k0:#f86040;--k1:#f5bd00;--k2:#92bd1f;--k0t:#151515;--k1t:#151515;--k2t:#151515;
---bar:light-dark(#cfcac5,#4a4542);
---pc:light-dark(#1559a6,#8fc1ff);--pw:light-dark(#7a2f96,#e0a6f5);--pb:light-dark(#00695c,#6fd6c6);--a:var(--pc);
---btnfg:light-dark(#fff,#151515);}
+--bg:light-dark(#fcfbf8,#1b1d1c);--ink:light-dark(#2a2d2b,#e9e7e1);--mut:light-dark(#5f635f,#b0b3ac);--line:light-dark(#dfdcd4,#3a3e3b);--soft:light-dark(#efece5,#262928);
+--top:light-dark(#f3f0e9,#222524);--link:light-dark(#1f6a5f,#8ecfbd);
+--done:light-dark(#1f7668,#7cc7b4);--donefg:light-dark(#fff,#16211d);--go:light-dark(#f3c656,#f5cf6b);--gofg:#2a2d2b;--goln:light-dark(#a97a10,#f5cf6b);--ring:light-dark(#85887f,#8d928c);--late:light-dark(#b5352a,#f2705f);--latefg:light-dark(#fff,#21100d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
-.wrap{padding-left:max(16px,calc((100vw - 1240px)/2));padding-right:max(16px,calc((100vw - 1240px)/2))}
-h1{font-size:clamp(24px,3.4vw,38px);line-height:1.2;margin:0}h2{font-size:23px;line-height:1.25;margin:0}h3{margin:0}
-p{margin:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
 button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 14px}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
-.mut{color:var(--mut)}
-a{color:inherit}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,summary{cursor:pointer}button{background:none;border:0;padding:0;text-align:inherit}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.band{padding-inline:max(16px,calc((100vw - 1240px)/2),env(safe-area-inset-left,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:1px solid var(--ring);border-radius:6px;font-weight:500;text-decoration:none;color:inherit;white-space:nowrap}
+.btn:hover{background:var(--soft)}.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-header{padding-top:clamp(20px,3vw,40px)}
-.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between}
-.ttl{flex:1 1 420px}
-.sub{margin-top:8px;color:var(--mut)}
-.sum{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:stretch}
-.sum>div{min-width:96px}
-.sum b{font-size:30px;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
-.sum span{font-size:14px;color:var(--mut)}
-.sum .late0{background:var(--latebg);color:var(--latefg);border-radius:8px;padding:6px 14px}
-.sum .late0 span{color:inherit}
-.themebtn{min-height:36px;padding:4px 10px;font-size:14px;color:var(--mut);align-self:flex-start}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
-#msg{font-size:14px;color:var(--mut);flex:1 1 100%}
-.dl{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:8px;background:var(--pb);color:var(--btnfg);font-weight:700;font-size:17px;text-decoration:none}
-.dl:hover{text-decoration:underline}
-.sm{min-height:38px;padding:4px 12px;font-size:14px}
+/* 首屏 */
+header{background:var(--top);padding-block:18px 0;border-bottom:1px solid var(--line)}
+header .btn:hover{background:var(--line)}
+header .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}header .btn.main:hover{background:var(--mut)}
+.top{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top>p{flex:1 1 420px;font-weight:500}
+.acts{display:flex;gap:8px;position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:50px;z-index:8;width:min(250px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 10px 40px #0007;padding:6px}
+.menu div button{display:block;width:100%;min-height:44px;padding:8px 12px;border-radius:5px}.menu div button:hover{background:var(--soft)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end;margin-block:clamp(22px,3vw,40px) clamp(18px,2.2vw,30px)}
+h1{font-size:clamp(28px,3.9vw,50px);line-height:1.18;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+h1 span{display:block}
+.fig{display:flex;gap:32px}.fig b{display:block;font-size:clamp(36px,4.4vw,58px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}.fig small{font-size:15px}
+.fig b i{font-style:normal;font-size:.55em;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border:1px solid var(--ring);border-radius:99px}
+.chips button:hover{background:var(--line)}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips b{font-weight:700;font-variant-numeric:tabular-nums}
+.key{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;flex:none}
+.key[data-s="2"]{background:var(--done);border-color:var(--done)}.key[data-s="1"]{background:var(--go);border-color:var(--goln)}.key[data-s=l]{background:var(--late);border-color:var(--late)}
 
-#bar{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}
-#bar select,#bar input{border:1px solid var(--line);background:var(--bg);border-radius:6px;min-height:46px;padding:6px 10px;font-size:16px}
-#bar #fq{flex:1 1 240px}
-@media(max-width:600px){#bar select{flex:1 1 140px}}
-#finfo{font-size:14px;color:var(--mut);padding-top:8px}
-
-main{padding-top:20px;padding-bottom:60px}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px;border-bottom:6px solid var(--a)}
-#tabs button{min-height:64px;border:0;border-radius:10px 10px 0 0;font-size:20px;font-weight:700;line-height:1.25;color:var(--h);background:color-mix(in srgb,var(--h) 14%,var(--bg))}
-#tabs button small{display:block;font-size:14px;font-weight:400}
-#tabs button[data-tab=s]{--h:var(--pc)}#tabs button[data-tab=g]{--h:var(--pw)}#tabs button[data-tab=t]{--h:var(--pb)}
-#tabs button:hover{background:color-mix(in srgb,var(--h) 26%,var(--bg))}
-#tabs button[aria-pressed=true]{background:var(--h);color:var(--btnfg)}
-@media(max-width:600px){#tabs{gap:4px}#tabs button{font-size:17px;padding:6px 4px}#tabs button small{font-size:12px}}
-
-.hd{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:12px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{min-height:38px;padding:4px 12px;font-size:15px;border:2px solid color-mix(in srgb,var(--a) 45%,var(--bg))}
-.seg button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--btnfg);font-weight:700}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-bottom:14px}
-.legend i,.lg{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
-.s0{background:var(--k0)}.s1{background:var(--k1)}.s2{background:var(--k2)}
-
-/* submission list */
-.grp{border-top:2px solid var(--ink);padding:12px 0 18px}
-.grp>.gh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:6px}
-.grp>.gh h3{font-size:21px}
-.grp>.gh .cnt{margin-left:auto;font-variant-numeric:tabular-nums}
-.cp{border-top:1px solid var(--line)}
-.cp.late{box-shadow:inset 6px 0 0 var(--late);background:color-mix(in srgb,var(--late) 8%,var(--bg));padding-left:12px}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto auto auto;gap:6px 12px;align-items:center;padding:8px 0}
-.ck{width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
-.ck input{width:26px;height:26px;accent-color:var(--k2);cursor:pointer;margin:0}
-.nm{border:0;text-align:left;padding:4px 4px 4px 0;line-height:1.35;border-radius:4px;min-height:44px;width:100%}
-.nm:hover .t{text-decoration:underline}
-.nm .id{font-weight:700;font-size:19px;margin-right:8px;font-variant-numeric:tabular-nums}
-.nm .t{font-size:16px}
-.nm small{display:block;font-size:13px;color:var(--mut)}
-.nm .exp{font-size:13px;color:var(--mut);margin-left:6px}
-.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
-.bdg{display:inline-block;border-radius:4px;padding:0 7px;font-size:13px;font-weight:700;line-height:1.6}
-.bdg.draft{background:color-mix(in srgb,var(--k1) 35%,var(--bg));border:1px solid var(--k1)}
-.pend{display:block;font-size:13px;margin-top:3px;color:var(--ink);border-left:3px solid var(--k1);padding-left:7px;line-height:1.45}
-.rv{border:1px solid var(--k1);border-left:6px solid var(--k1);border-radius:8px;padding:10px 14px;background:color-mix(in srgb,var(--k1) 8%,var(--bg))}
-.det .rv h4,.rv h4{margin:0 0 4px;font-size:16px;color:var(--ink)}
-.rvlead{font-weight:700;margin-bottom:6px}
-.rvcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 20px}
-.rv ul{margin:2px 0 0;padding-left:20px}.rv li{margin:2px 0}
-.rvsrc{font-size:13px;color:var(--mut);margin-top:6px}
-.bdg.files{background:var(--soft);border:1px solid var(--line);font-weight:400}
-.bdg.nofiles{border:1px dashed var(--line);font-weight:400;color:var(--mut)}
-.bdg.late{background:var(--latebg);color:var(--latefg)}
-.bdg.jan{border:1px solid var(--pw);color:var(--pw)}
-.bdg.edit{border:1px solid var(--line);font-weight:400}
-.tri{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.tri button{border:0;white-space:nowrap;border-radius:0;min-height:38px;padding:4px 10px;font-size:14px;border-left:1px solid var(--line)}
-.tri button:first-child{border-left:0}
-.tri button[aria-pressed=true][data-v="0"]{background:var(--k0);color:var(--k0t);font-weight:700}
-.tri button[aria-pressed=true][data-v="1"]{background:var(--k1);color:var(--k1t);font-weight:700}
-.tri button[aria-pressed=true][data-v="2"]{background:var(--k2);color:var(--k2t);font-weight:700}
-.w{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;text-align:right}
-.due{font-size:14px;white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
-.due.late{color:var(--late);font-weight:700}
-.ed{min-height:38px;padding:4px 10px;font-size:14px;white-space:nowrap}
-.det{padding:4px 0 16px 56px;display:grid;gap:10px}
-.det h4{margin:0 0 2px;font-size:15px;color:var(--mut)}
-.det .txt{white-space:pre-line}
-.det .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 20px}
-.files{list-style:none;margin:0;padding:0}
-.files li{padding:4px 0;border-top:1px dashed var(--line);font-size:15px;overflow-wrap:anywhere}
-.files li small{color:var(--mut);margin-left:6px}
-.folder{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;border:2px solid var(--pb);border-radius:6px;padding:6px 12px;min-height:40px}
-.folder:hover{background:var(--pb);color:var(--btnfg)}
-@media(max-width:820px){
- .row{grid-template-columns:40px minmax(0,1fr) auto;gap:4px 8px}
- .ck{width:40px}
- .row .tri{grid-column:2/4;justify-self:start}
- .row .due{grid-column:2/3}
- .row .w{grid-column:3/4}
- .row .tri{grid-column:2/3}.row .ed{grid-column:3/4;justify-self:end}
- .det{padding-left:8px}
-}
-
-/* schedule */
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.sch{border-collapse:collapse;width:100%;min-width:1080px;table-layout:fixed;font-size:14px}
-.sch th,.sch td{border:1px solid var(--line);padding:5px 4px;vertical-align:middle}
-.sch thead th{background:var(--soft);text-align:center;font-weight:700}
-.sch col.c1{width:250px}.sch col.c2{width:58px}
-@media(max-width:700px){.sch{min-width:800px}.sch col.c1{width:128px}.sch col.c2{width:44px}.sch .nm2{font-size:12px;padding-left:4px}}
-.sch .nm2{text-align:left;padding-left:8px;line-height:1.35}
-.sch .wt{text-align:center;font-variant-numeric:tabular-nums}
-.sch tr.cat td{font-weight:700;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
-.sch td.m{padding:3px 2px;text-align:center;height:40px}
-.sch td.m.on{background:var(--bar)}
-.sch td.m.today{outline:2px solid color-mix(in srgb,var(--pc) 60%,transparent);outline-offset:-2px}
-.chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:1px 6px;border-radius:5px;border:2px solid transparent;font-weight:700;font-size:15px;cursor:pointer;line-height:1.15;color:#151515}
-.chip[data-s="0"]{background:var(--k0)}
-.chip[data-s="1"]{background:var(--k1)}
-.chip[data-s="2"]{background:var(--k2)}
-.chip.late{box-shadow:0 0 0 2px var(--latebg)}
-.chip small{font-size:10px;font-weight:700}
-.chip.dim{opacity:.25}
-.sch tr.q td{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.sch tr.q td.lbl{text-align:right;padding-right:8px}
-.qnote{font-size:14px;color:var(--mut);margin-top:10px}
-.notes{font-size:14px;color:var(--mut);margin-top:8px;padding-left:18px}
+.map{--lw:306px;--rp:22px;position:relative;margin-top:18px;padding-bottom:8px}
+.ms,.lane{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);padding-right:var(--rp)}
+.ms>div{display:grid;grid-template-columns:repeat(var(--n),1fr);font-size:14px;padding-top:48px}
+.ms span{text-align:center;position:relative;padding-bottom:6px;color:var(--mut)}.ms span.cur{color:var(--ink);font-weight:700}
+.ms u{text-decoration:none;position:relative;z-index:2;background:var(--top);padding:0 3px}.ms em{position:absolute;left:8px;top:-24px;font-style:normal;white-space:nowrap;font-weight:600;color:var(--ink)}
+.lane{border-top:1px solid var(--line);align-items:center}
+.ln{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.3;padding:6px 14px 6px 0;min-height:46px}
+.ln:hover span{text-decoration:underline}.ln span{text-wrap:balance}.ln b{font-size:22px;width:20px;flex:none;font-weight:700}
+.tr{position:relative;align-self:stretch;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--n)))}
+.tr>i{position:absolute;top:50%;height:4px;margin-top:-2px;background:light-dark(#cbc7bc,#4d524e);border-radius:2px}.tr>i.el{background:var(--mut)}
+.st{position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;gap:3px;z-index:2}
+.disc{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:700;font-size:14px;line-height:1;border:2px solid var(--ring);background:var(--bg)}
+.disc[data-s="2"]::after{content:"✓";position:absolute;right:-6px;top:-6px;width:15px;height:15px;border-radius:50%;font:700 10px/15px sans-serif;text-align:center;background:var(--ink);color:var(--bg)}
+.disc[data-s="2"]{background:var(--done);border-color:var(--done);color:var(--donefg)}
+.disc[data-s="1"]{background:var(--go);border-color:var(--goln);color:var(--gofg)}
+.disc[data-s=l]{background:var(--late);border-color:var(--late);color:var(--latefg)}
+.map .disc::before{content:"";position:absolute;inset:-7px}
+.map .disc:hover{box-shadow:0 0 0 4px var(--line)}.map .dim{opacity:.22}
+.dia{width:22px;height:22px;transform:rotate(45deg);border:2px solid var(--ink);background:var(--bg);display:block}.dia.ok{background:var(--ink)}.dia.tbc{border-style:dashed}
+.today{position:absolute;top:0;bottom:8px;width:0;border-left:2px solid var(--ink);z-index:1;pointer-events:none}
+.today span{position:absolute;top:0;left:-1px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;line-height:20px;padding:0 8px;border-radius:3px;white-space:nowrap}
+.block{display:grid;grid-template-columns:repeat(4,auto);border:1px solid var(--line);border-bottom:0;margin-top:18px}
+.block div{padding:8px 16px;border-left:1px solid var(--line)}.block div:first-child{border:0}
+.block dt{font-size:13px;color:var(--mut)}.block dd{font-weight:500}
+#tip{position:fixed;z-index:20;pointer-events:none;width:max-content;max-width:min(320px,calc(100vw - 24px));background:#2a2d2b;color:#f4f2ec;border:1px solid #6b6f6a;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.45}
+#tip b{display:block;font-size:15px}
 
-/* timeline */
-.mon{border-top:2px solid var(--ink);padding:14px 0 20px}
-.mon.now{background:var(--soft);margin-inline:-12px;padding-inline:12px}
-.mon .mh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
-.mon .mh h3{font-size:21px}
-.mon .mh .tag{background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 9px;font-size:14px;font-weight:700}
-.mon .mh .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
-.tl li i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#151515}
-.tl li.adm i{background:var(--soft);border:2px solid var(--mut);color:var(--ink)}
-.tl li.adm.done i{background:var(--k2);border-color:var(--k2)}
-.tl button.lk{border:0;text-align:left;padding:2px 0;min-height:36px}
-.tl button.lk:hover{text-decoration:underline}
-.tl small{display:block;color:var(--mut);font-size:13px}
-.tl .rt{font-size:14px;color:var(--mut);white-space:nowrap;text-align:right}
+/* 工具列 */
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.views{display:flex;gap:4px;margin-right:auto}
+.views button{min-height:44px;padding:4px 14px;border-radius:6px;font-weight:500}.views button:hover{background:var(--soft)}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.bar input,.bar select,.f input,.f textarea,.pick{border:1px solid var(--ring);border-radius:6px;background:var(--bg);min-height:44px;padding:6px 12px;font-size:16px}
+#fq{width:260px}#fc{width:200px}
+#finfo{padding-block:14px 0;display:flex;gap:12px;align-items:center}
 
-/* dialogs */
-dialog{border:0;border-radius:10px;padding:22px;width:min(520px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 12px 50px #0006;max-height:calc(100vh - 32px)}
-dialog.wide{width:min(860px,calc(100vw - 24px))}
-dialog::backdrop{background:#0008}
-dialog h3{margin:0 0 12px;font-size:19px;line-height:1.35}
-dialog label{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:8px;margin-bottom:8px}
-dialog input[type=date],textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-height:44px;padding:6px 10px;font-size:16px}
-dialog label.blk{display:block}dialog label.blk span{display:block;margin-bottom:4px}
-.act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);z-index:9}
-#toast button{border-color:currentColor;flex:none;min-height:36px}
-.dstat{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-footer{font-size:13px;color:var(--mut);padding-bottom:30px}
+/* 清單 */
+main{padding-block:0 64px}
+.grp{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 40px;padding-block:30px 22px;border-bottom:1px solid var(--line)}
+.gh{align-self:start;position:sticky;top:92px}
+.gh h2{font-size:34px;line-height:1.1;font-weight:900}.gh h2 small{font-size:15px;font-weight:500;margin-left:6px}
+.gh h3{font-size:17px;line-height:1.4;font-weight:700;margin-top:6px}
+.gh p{color:var(--mut);margin-top:6px}
+.gh .btn{margin-top:12px;font-size:15px}
+.seg{display:flex;gap:3px;margin-top:10px;max-width:190px}.seg i{flex:1;height:8px;border-radius:2px;border:1.5px solid var(--ring)}
+.seg i[data-s="2"]{background:var(--done);border-color:var(--done)}.seg i[data-s="1"]{background:var(--go);border-color:var(--goln)}.seg i[data-s=l]{background:var(--late);border-color:var(--late)}
+.cp{display:grid;grid-template-columns:44px minmax(0,1fr) 168px 112px;gap:4px 18px;align-items:start;padding-block:14px;border-top:1px solid var(--line)}
+.cp:first-child{border-top:0;padding-top:4px}
+.cp>.ck,.cp>.tm,.cp>.pick{grid-row:1/span 2}.cp>.nm{grid-column:2;grid-row:1}.cp>.meta{grid-row:2}.cp>.tm{grid-column:3}.cp>.pick{grid-column:4}
+.ck{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.ck input{width:24px;height:24px;margin:0;accent-color:var(--done);cursor:pointer}
+.nm{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 14px;width:100%;align-items:start;padding-top:5px;border-radius:4px}
+.nm .disc{width:36px;height:36px;font-size:15px}
+.nm .t{display:block;font-weight:700;font-size:17px;line-height:1.4;padding-top:5px}.nm:hover .t{text-decoration:underline;text-underline-offset:4px}
+.nm .g{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;color:var(--mut);margin-top:3px}
+.nm .g.need{color:var(--ink)}.nm .g.need b{background:var(--go);color:var(--gofg);padding:1px 7px;border-radius:3px;margin-right:6px}
+.meta{font-size:14px;color:var(--mut);padding-left:50px;grid-column:2;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:2px}
+.tm{padding-top:8px;line-height:1.3}
+.tm b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}.tm span{margin-left:8px;font-weight:500}
+.tm small{display:block;font-size:13px;color:var(--mut);margin-top:5px}
+.tm.late b,.tm.late span{color:var(--late)}.tm.warn small{color:var(--ink);font-weight:500}
+.pb{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:7px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ink)}.late .pb i{background:var(--late)}
+.pick{width:100%;padding:4px 6px 4px 10px;cursor:pointer;margin-top:3px}
+.adm>div,.adm>a,.adm>.dia{grid-row:1!important}.adm .dia{border-color:var(--ink);background:var(--bg);width:20px;height:20px;margin:12px 0 0 12px}.adm .dia.ok{background:var(--ink)}
+.adm .t{font-weight:700;font-size:17px;padding-top:8px}.adm p{font-size:15px;color:var(--mut)}.adm .btn{margin-top:3px;padding-inline:10px;font-size:15px}
+#none{padding-block:48px;text-align:center}
+
+/* 預定進度表 */
+#vg{padding-top:28px}#vg h2{font-size:28px;font-weight:900}#vg>p{color:var(--mut);max-width:70ch;margin:6px 0 16px}
+.sch{border-collapse:separate;border-spacing:0;width:100%;min-width:1100px;table-layout:fixed;font-size:14px;border-top:2px solid var(--ink)}
+.sch th,.sch td{border-bottom:1px solid var(--line);padding:6px 3px;text-align:center;font-variant-numeric:tabular-nums}
+.sch thead th{font-weight:500;color:var(--mut)}.sch th[colspan]{color:var(--ink);font-weight:700;border-left:1px solid var(--line)}
+.sch col.c1{width:308px}.sch col.c2{width:54px}
+.sch .n{position:sticky;left:0;z-index:3;background:var(--bg);text-align:left;padding:7px 10px 7px 32px;text-indent:-32px;line-height:1.4;text-wrap:balance}.sch .n b{display:inline-block;width:32px;text-indent:0}
+.sch .cat td{font-weight:700;background:var(--soft)}.sch .cat .n{padding-left:42px}.sch .cat .n{background:var(--soft)}.sch thead .n,.sch .q .n{padding-left:0;text-indent:0}
+.sch .on{background:linear-gradient(var(--line),var(--line)) center/100% 6px no-repeat}
+.sch .cur{background-color:light-dark(#f1ede2,#2b2f2d)}
+.sch .on .disc,.sch .m .disc{margin:auto;z-index:1}.sch .m{height:46px}.sch .dim{opacity:.22}
+.sch .q td{font-weight:700}.notes{font-size:14px;color:var(--mut);padding-left:20px;margin-block:14px}
+
+/* 詳情 */
+dialog{border:0;background:var(--bg);color:var(--ink);margin:0 0 0 auto;width:min(720px,100vw);max-width:none;height:100dvh;max-height:none;padding:0;box-shadow:-10px 0 50px #0006}
+dialog::backdrop{background:#1b1d1c80}
+.sh{position:sticky;top:0;z-index:4;background:var(--top);border-bottom:1px solid var(--line);padding:14px 24px 16px}
+.sh nav{display:flex;gap:8px;justify-content:space-between}.sh nav span{display:flex;gap:8px}.sh .btn{padding-inline:14px}.sh .btn:hover{background:var(--line)}
+.sh h2{font-size:24px;line-height:1.35;font-weight:900;margin-top:12px}.sh h2 b{margin-right:10px}.sh h2:focus{outline:0;box-shadow:none}
+.sb{padding:20px 24px 40px;display:grid;gap:24px}
+.now{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px 24px;align-items:start}.now .tm{padding:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;padding-block:16px;border-block:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mut)}
+.sb h3{font-size:18px;font-weight:700;margin-bottom:6px}.txt{white-space:pre-line;max-width:44em}
+.rv{border:2px solid var(--go);border-radius:8px;padding:16px 18px}
+.rv h4{font-size:16px;margin:14px 0 4px}.rv ul{list-style:disc;padding-left:20px}.rv li{margin-block:5px}.rv small,.sb .sm{font-size:14px;color:var(--mut)}
+.fl li{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}.fl small{display:block;font-size:13px;color:var(--mut)}
+.f{display:grid;gap:12px;padding:18px;background:var(--soft);border-radius:8px}.f label{display:grid;gap:4px;font-weight:500}.f input,.f textarea{width:100%}.f div{display:flex;flex-wrap:wrap;gap:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 6px 18px;display:flex;gap:14px;align-items:center;min-height:52px}
+#toast button{min-height:40px;padding:0 14px;border:1px solid currentColor;border-radius:6px;flex:none}
+footer{font-size:14px;color:var(--mut);padding-block:0 36px}
+
+@media(max-width:980px){
+ .grp{grid-template-columns:minmax(0,1fr);gap:12px}.gh{position:static}.gh .btn{margin-top:8px}
+ .map{--lw:200px;min-width:860px}.block{grid-template-columns:1fr 1fr}.block div:nth-child(3){border-left:0}.block div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:700px){
+ html{scroll-padding-top:12px}
+ .lead{grid-template-columns:minmax(0,1fr)}.acts{width:100%}.acts .main{flex:1}
+ .map{--lw:34px;--rp:20px;min-width:660px}.ln span{display:none}.ln{padding-right:4px}
+ .ms,.lane{padding-right:var(--rp)}.lane .ln{position:sticky;left:0;z-index:3;background:var(--top)}
+ .chips{display:grid;grid-template-columns:1fr 1fr}.chips button:first-child{grid-column:1/-1}
+ .bar{position:static}.views{width:100%}.views button{flex:1;padding-inline:4px;text-align:center}#fq,#fc{width:100%;flex:1 1 140px}
+ .cp{grid-template-columns:minmax(0,1fr) 116px;gap:6px 12px}.cp>.nm{grid-column:1/-1}.cp>.meta{grid-column:1/-1}.cp>.ck{display:none}.cp>.tm{grid-area:3/1;padding:4px 0 0 50px}.cp>.pick,.adm>.btn{grid-area:3/2!important}
+ .adm .dia{position:absolute;margin:10px 0 0 8px}.adm>div{grid-column:1/-1;padding-left:50px}
+ .now{grid-template-columns:minmax(0,1fr)}.sh,.sb{padding-inline:16px}.sch col.c1{width:150px}.sch{min-width:900px}.sch .n{font-size:13px}
+}
 </style>
 </head>
 <body>
-<header class="wrap">
- <div class="top">
-  <div class="ttl">
-   <h1>場域型AI公平推薦與數位去偏見治理解決方案研發計畫－查核點進度追蹤</h1>
-   <p class="sub">合約 (115)基創約字第ED0086號｜執行期 115/9/19–116/9/18</p>
+<header>
+ <div class="band">
+  <div class="top">
+   <p>場域型AI公平推薦與數位去偏見治理解決方案研發計畫－查核點進度追蹤</p>
+   <div class="acts">
+    <a class="btn main" id="driveRoot" href="#" target="_blank" rel="noopener">雲端佐證資料夾</a>
+    <details class="menu" id="menu"><summary class="btn">工具</summary><div>
+     <button id="theme" type="button">切換淺色／深色</button>
+     <button id="exp" type="button">匯出進度 JSON</button>
+     <button id="imp" type="button">匯入進度 JSON</button>
+     <button id="rst" type="button">重設為 12/18 初始盤點</button></div></details>
+    <input type="file" id="impf" accept="application/json,.json" hidden>
+   </div>
   </div>
-  <div class="sum" id="sum" aria-live="polite"></div>
-  <button class="themebtn" id="theme" type="button" title="切換淺色／深色">◐ 深淺色</button>
- </div>
- <div class="tools">
-  <a class="dl" id="driveRoot" href="#" target="_blank" rel="noopener">打開雲端佐證資料夾</a>
-  <button class="sm" id="exp" type="button">匯出進度 JSON</button>
-  <button class="sm" id="imp" type="button">匯入進度 JSON</button>
-  <button class="sm" id="rst" type="button">重設為 12/18 初始盤點</button>
-  <input type="file" id="impf" accept="application/json,.json" hidden>
-  <p id="msg" role="status"></p>
+  <div class="lead"><h1 id="h1" aria-live="polite"></h1><div class="fig" id="fig"></div></div>
+  <div class="chips" id="chips" role="group" aria-label="依狀態篩選"></div>
+  <div class="scroll" id="mapw" tabindex="0" role="region" aria-label="查核點時程圖"><div class="map" id="map"></div></div>
+  <dl class="block">
+   <div><dt>合約</dt><dd>(115)基創約字第ED0086號</dd></div>
+   <div><dt>執行期</dt><dd>115/9/19–116/9/18</dd></div>
+   <div><dt>資料來源</dt><dd id="msg"></dd></div>
+   <div><dt>這個瀏覽器的調整</dt><dd id="chg"></dd></div>
+  </dl>
  </div>
 </header>
 
-<div class="wrap fl" id="bar" role="search">
- <select id="fc" aria-label="分項計畫"><option value="">全部 - 分項計畫</option></select>
- <select id="fs" aria-label="狀態"><option value="">全部狀態</option><option value="2">已繳交</option><option value="1">進行中</option><option value="0">未開始</option><option value="late">逾期</option></select>
- <input id="fq" type="search" placeholder="搜尋編號、項目名稱、查核內容、檔案名" aria-label="搜尋">
- <button id="fx" type="button">清除</button>
+<div class="band bar" role="search">
+ <div class="views" role="group" aria-label="檢視方式"><button type="button" data-view="mon" id="v-mon">依到期時間</button><button type="button" data-view="cat" id="v-cat">依分項計畫</button><button type="button" data-view="sch" id="v-sch">預定進度表</button></div>
+ <select id="fc" aria-label="分項計畫"><option value="">全部分項計畫</option></select>
+ <input id="fq" type="search" placeholder="搜尋編號、名稱、檔案" aria-label="搜尋編號、項目名稱、查核內容、檔案名">
 </div>
-<p class="wrap" id="finfo" hidden></p>
 
-<main class="wrap">
- <div id="tabs" role="tablist">
-  <button data-tab="s" aria-pressed="true">交件追蹤<small>30 個查核點逐項勾選</small></button>
-  <button data-tab="g" aria-pressed="false">預定進度總表<small>預定進度表互動版</small></button>
-  <button data-tab="t" aria-pressed="false">時程檢視<small>依到期月份與行政里程碑</small></button>
- </div>
-
- <section id="vs">
-  <div class="hd"><h2>交件追蹤</h2><div class="seg" role="group" aria-label="分組方式"><button data-grp="cat" aria-pressed="true">依分項 A–F</button><button data-grp="mon" aria-pressed="false">依到期月份</button></div></div>
-  <div class="legend"><span><i class="lg s0"></i>未開始</span><span><i class="lg s1"></i>進行中</span><span><i class="lg s2"></i>已繳交</span><span><i class="lg" style="background:var(--latebg)"></i>逾期（已過到期日且未繳交）</span><span>點查核點名稱可展開詳細內容、佐證要求與雲端檔案。</span></div>
-  <p id="none" hidden>找不到符合的查核點，換個關鍵字或條件試試。</p>
-  <div id="list"></div>
- </section>
-
+<main class="band">
+ <p id="finfo" hidden><span></span><button class="btn" type="button" id="fx">清除篩選</button></p>
+ <div id="list"></div>
+ <p id="none" hidden>找不到符合的查核點，換個關鍵字或條件試試。</p>
  <section id="vg" hidden>
-  <div class="hd"><h2>預定進度總表</h2><p class="mut" style="font-size:14px">依計畫書「一、預定進度表」還原；格子裡的查核點顏色代表目前狀態，點一下可開啟詳情並切換狀態。</p></div>
-  <div class="legend"><span><i class="lg s0"></i>未開始</span><span><i class="lg s1"></i>進行中</span><span><i class="lg s2"></i>已繳交</span><span><i class="lg" style="background:var(--bar)"></i>預定執行區間</span><span>紅框＝逾期</span></div>
+  <h2>預定進度表</h2>
+  <p>依計畫書「一、預定進度表」還原。橫條是預定執行區間，圓點是查核點與目前狀態，點一下可看詳情。</p>
   <div class="scroll" tabindex="0" role="region" aria-label="預定進度表"><table class="sch" id="sch"></table></div>
-  <p class="qnote"><b>預定經費執行比例</b>（依預定進度表註 3），與上方查核點比重分開計算。</p>
+  <p style="margin-top:14px">最下方兩列是<b>預定經費執行比例</b>（依預定進度表註 3），與查核點比重分開計算。</p>
   <ol class="notes" id="schnotes"></ol>
  </section>
-
- <section id="vt" hidden>
-  <div class="hd"><h2>時程檢視</h2><p class="mut" style="font-size:14px">依到期月份分組；每組可「複製本月清單」，直接貼到 Lark。</p></div>
-  <div id="tl"></div>
- </section>
 </main>
-<footer class="wrap">資料來源：計畫書預定進度表、WBS 甘特圖主檔「查核點說明」、Google Drive 佐證資料夾（115/12/18 盤點）。進度只儲存在這個瀏覽器，換電腦或要備份請用「匯出進度 JSON」。</footer>
+<footer class="band">資料來源：計畫書預定進度表、WBS 甘特圖主檔「查核點說明」、Google Drive 佐證資料夾（115/12/18 盤點）。進度只儲存在這個瀏覽器，換電腦或要備份請用「工具」裡的「匯出進度 JSON」。</footer>
 
-<dialog id="dlg" aria-labelledby="dt"><form id="df"><h3 id="dt"></h3>
- <label>自訂到期日<input type="date" id="ddue"></label>
- <p class="mut" id="dorig" style="font-size:14px;margin-bottom:8px"></p>
- <label class="blk"><span>備註</span><textarea id="dnote" rows="4" maxlength="500"></textarea></label>
- <div class="act"><button type="button" id="dclr">恢復原到期日</button><button type="button" id="dx">取消</button><button class="pri">儲存</button></div>
-</form></dialog>
-
-<dialog id="dd" class="wide" aria-labelledby="ddt"><h3 id="ddt"></h3><div class="dstat" id="ddstat"></div><div id="ddbody" class="det" style="padding-left:0"></div><div class="act"><button type="button" id="ddedit">編輯到期日／備註</button><button type="button" class="pri" id="ddx">關閉</button></div></dialog>
-
+<dialog id="dd" aria-labelledby="ddt"><div class="sh"><nav><span><button class="btn" type="button" id="prev">上一項</button><button class="btn" type="button" id="next">下一項</button></span><button class="btn" type="button" id="ddx">關閉</button></nav><h2 id="ddt" tabindex="-1" autofocus></h2></div><div class="sb" id="ddb"></div></dialog>
+<div id="tip" hidden></div>
 <div id="toast" role="status" hidden><span></span><button type="button">復原</button></div>
 
 <script type="application/json" id="data">{"drive_root":{"name":"期中審查（佐證資料夾）","link":"https://drive.google.com/drive/folders/10B0lbmrYSUJ6b1ADdqc7x8U7RXrQbaEG","id":"10B0lbmrYSUJ6b1ADdqc7x8U7RXrQbaEG"},"months":["115/7","115/8","115/9","115/10","115/11","115/12","116/1","116/2","116/3","116/4","116/5","116/6","116/7","116/8","116/9"],"categories":[{"id":"A","name":"AI推薦偏見偵測與公平推薦核心技術研發","weight_pct":25,"checkpoint_count":5,"work_items":[{"id":"A1","name":"推薦偏見情境建模與公平性量測方法建置","weight_pct":7,"start_month":"115/9","end_month":"115/11","months":["115/9","115/10","115/11"],"checkpoints":["A1"]},{"id":"A2","name":"推薦候選生成與公平重排核心引擎研發","weight_pct":12,"start_month":"115/10","end_month":"116/3","months":["115/10","115/11","115/12","116/1","116/2","116/3"],"checkpoints":["A2","A3"]},{"id":"A3","name":"公平推薦演算法驗證與效能評估","weight_pct":6,"start_month":"116/2","end_month":"116/7","months":["116/2","116/3","116/4","116/5","116/6","116/7"],"checkpoints":["A4","A5"]}]},{"id":"B","name":"可信場域資料與多語知識治理建置","weight_pct":15,"checkpoint_count":5,"work_items":[{"id":"B1","name":"場域資料模型與可信資料治理機制建置","weight_pct":4,"start_month":"115/9","end_month":"115/11","months":["115/9","115/10","115/11"],"checkpoints":["B1"]},{"id":"B2","name":"核准知識庫與RAG服務建置","weight_pct":4,"start_month":"115/10","end_month":"115/12","months":["115/10","115/11","115/12"],"checkpoints":["B2"]},{"id":"B3","name":"多語知識一致性治理機制建置","weight_pct":3,"start_month":"115/10","end_month":"115/12","months":["115/10","115/11","115/12"],"checkpoints":["B3"]},{"id":"B4","name":"資料回報、校正與異動管理機制建置","weight_pct":4,"start_month":"116/2","end_month":"116/8","months":["116/2","116/3","116/4","116/5","116/6","116/7","116/8"],"checkpoints":["B4","B5"]}]},{"id":"C","name":"Edge AI智慧服務平台與數位服務整合","weight_pct":17,"checkpoint_count":5,"work_items":[{"id":"C1","name":"Edge／Cloud雲邊協同與即時運算服務建置","weight_pct":5,"start_month":"115/10","end_month":"116/1","months":["115/10","115/11","115/12","116/1"],"checkpoints":["C1"]},{"id":"C2","name":"LINE與Chain in APP智慧服務入口整合","weight_pct":4,"start_month":"115/10","end_month":"115/12","months":["115/10","115/11","115/12"],"checkpoints":["C2"]},{"id":"C3","name":"場域數位服務與即時資訊服務整合","weight_pct":4,"start_month":"115/10","end_month":"116/4","months":["115/10","115/11","115/12","116/1","116/2","116/3","116/4"],"checkpoints":["C3","C4"]},{"id":"C4","name":"預約、活動與行動服務介接整合","weight_pct":4,"start_month":"116/3","end_month":"116/6","months":["116/3","116/4","116/5","116/6"],"checkpoints":["C5"]}]},{"id":"D","name":"可解釋AI推薦與場域營運治理機制建置","weight_pct":13,"checkpoint_count":5,"work_items":[{"id":"D1","name":"可解釋推薦理由生成機制建置","weight_pct":3,"start_month":"116/1","end_month":"116/3","months":["116/1","116/2","116/3"],"checkpoints":["D1"]},{"id":"D2","name":"AI推薦稽核軌跡與追溯機制建置","weight_pct":4,"start_month":"115/10","end_month":"116/4","months":["115/10","115/11","115/12","116/1","116/2","116/3","116/4"],"checkpoints":["D2","D3"]},{"id":"D3","name":"公平性與推薦品質治理儀表板建置","weight_pct":3,"start_month":"116/2","end_month":"116/5","months":["116/2","116/3","116/4","116/5"],"checkpoints":["D4"]},{"id":"D4","name":"人工覆核、推薦規則與持續改善機制建置","weight_pct":3,"start_month":"116/4","end_month":"116/8","months":["116/4","116/5","116/6","116/7","116/8"],"checkpoints":["D5"]}]},{"id":"E","name":"多元服務場域導入與實證驗證","weight_pct":20,"checkpoint_count":6,"work_items":[{"id":"E1","name":"場域盤點、Baseline建立與系統導入","weight_pct":5,"start_month":"115/9","end_month":"115/11","months":["115/9","115/10","115/11"],"checkpoints":["E1"]},{"id":"E2","name":"四大AI公平推薦情境試營運與運行監測","weight_pct":9,"start_month":"115/10","end_month":"116/7","months":["115/10","115/11","115/12","116/1","116/2","116/3","116/4","116/5","116/6","116/7"],"checkpoints":["E2","E3","E4"]},{"id":"E3","name":"KPI成效驗證與跨場域複製模式評估","weight_pct":6,"start_month":"116/5","end_month":"116/9","months":["116/5","116/6","116/7","116/8","116/9"],"checkpoints":["E5","E6"]}]},{"id":"F","name":"AI服務資安與隱私防護驗證","weight_pct":10,"checkpoint_count":4,"work_items":[{"id":"F1","name":"AI服務資安架構、身分權限與API安全建置","weight_pct":3,"start_month":"115/10","end_month":"115/12","months":["115/10","115/11","115/12"],"checkpoints":["F1"]},{"id":"F2","name":"資料隱私與AI／RAG／Edge安全防護建置","weight_pct":4,"start_month":"116/1","end_month":"116/3","months":["116/1","116/2","116/3"],"checkpoints":["F2"]},{"id":"F3","name":"弱點檢測、改善複驗與資安成果驗收","weight_pct":3,"start_month":"116/4","end_month":"116/9","months":["116/4","116/5","116/6","116/7","116/8","116/9"],"checkpoints":["F3","F4"]}]}],"quarterly_progress":[{"quarter":"115年第3季","months":["115/7","115/8","115/9"],"subtotal_pct":12,"cumulative_pct":12},{"quarter":"115年第4季","months":["115/10","115/11","115/12"],"subtotal_pct":33,"cumulative_pct":45},{"quarter":"116年第1季","months":["116/1","116/2","116/3"],"subtotal_pct":25,"cumulative_pct":70},{"quarter":"116年第2季","months":["116/4","116/5","116/6"],"subtotal_pct":20,"cumulative_pct":90},{"quarter":"116年第3季","months":["116/7","116/8","116/9"],"subtotal_pct":10,"cumulative_pct":100}],"schedule_notes":["1. 年度別請以會計年度填寫，各「分項計畫」每三個月為一期，每一期至少應有一項查核點，內容並應具體明確。各「工作項目」最後一個月應列有驗收查核點。","2. 依各分項計畫之工作項目順序填註，分項計畫與本案研發組織及人力應相對應。","3. 進度百分比請參照經費預算執行比例填寫。"],"checkpoints":[{"id":"A1","category":"A","work_item_id":"A1","work_item_name":"推薦偏見情境建模與公平性量測方法建置","title":"推薦偏見情境建模與公平性量測方法建置","checkpoint_weight_pct":7.0,"scheduled_month":"115/11","due_date":"115/11/30","due_iso":"2026-11-30","phase_span":{"start":"115/9","end":"115/11","months":["115/9","115/10","115/11"]},"description":"本查核點完成推薦偏見情境建模與公平性量測方法建置，針對熱門度、服務類型、語言、資料完整度、時段及使用回饋等可能造成推薦偏見之來源建立情境分類，並訂定公平性核心指標、計算公式及Baseline量測規格，作為後續公平重排研發與導入前後比較之共同基準。","indicators":"1. 建立至少 6 類推薦偏見情境，涵蓋熱門度、服務類型、語言、資料完整度、時段及使用回饋。\n2. 建立至少 4 項公平性核心量測指標及 1 套 Baseline 量測規格。","acceptance":"1. 完成 1 份「推薦偏見情境與公平性量測方法報告」。","required_evidence":"1. 以偏見情境表、指標定義、計算公式及固定測試資料進行查驗。\n2. 以固定題組、候選資料快照及同一指標計算版本重跑，輸出曝光集中程度、服務類型覆蓋、較少曝光服務觸達率及多語推薦差異四項指標，留存題組、計算口徑、輸出數值及版本，供重算查驗。","lead_unit":"致理","cooperating_units":"紅番茄","source_note":"對應工作項目A1（推薦偏見情境建模與公平性量測方法建置，權重7%）","january_checkpoint":false,"initial_status":2,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-11_A1_推薦偏見情境建模與公平性量測方法建置","folder_link":"https://drive.google.com/drive/folders/1rF2aN0GdkVAFxKH7clv4zdrcSSclfVp_","subfolders":[{"relative_path":"01_A1_公平性量測","link":"https://drive.google.com/drive/folders/1AO0MnnWImanw14eW6nampJqJzEZ6U7gK"}],"file_count_recursive":7,"files":[{"name":"A1_B0_20261211_原始資料.xlsx","relative_path":"01_A1_公平性量測/A1_B0_20261211_原始資料.xlsx","kind":"佐證／報告","link":"https://docs.google.com/spreadsheets/d/1kbJ8Wg3T0bCTOucl9CK8YSkR0pHWHEJq/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/15 10:52"},{"name":"A1_B0_20261211_補跑版.xlsx","relative_path":"01_A1_公平性量測/A1_B0_20261211_補跑版.xlsx","kind":"佐證／報告","link":"https://docs.google.com/spreadsheets/d/1wDbnz0b9lIK9krFvOvJlndGPYRVRZiCm/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/14 09:13"},{"name":"A1_B0_補跑結果與採認說明_1151211.pdf","relative_path":"01_A1_公平性量測/A1_B0_補跑結果與採認說明_1151211.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1wEOAw8wDC5R3KbuX0OrKVhi0BpnLKNCL/view?usp=drivesdk","modified_roc":"115/12/11 16:08"},{"name":"A1_推薦偏見情境建模與公平性量測方法建置_執行成果報告.pdf","relative_path":"01_A1_公平性量測/A1_推薦偏見情境建模與公平性量測方法建置_執行成果報告.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1P2F3cXN_soek17keF8w5DR3s_QWjKfAQ/view?usp=drivesdk","modified_roc":"115/12/11 16:07"},{"name":"A1_推薦偏見情境建模與公平性量測方法建置_執行成果報告_2026-12-14修訂.docx","relative_path":"01_A1_公平性量測/A1_推薦偏見情境建模與公平性量測方法建置_執行成果報告_2026-12-14修訂.docx","kind":"報告可編輯檔(docx)","link":"https://docs.google.com/document/d/1GZzJaRuHQE1ut4Y4pYy53cyVs-oxj-3-/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/15 10:51"},{"name":"A1_推薦偏見情境建模與公平性量測方法建置_查核報告_v3.pdf","relative_path":"01_A1_公平性量測/A1_推薦偏見情境建模與公平性量測方法建置_查核報告_v3.pdf","kind":"查核報告","link":"https://drive.google.com/file/d/1HUJ8DRGC6QxkOq0OUlbmwo6jiYoxSvEq/view?usp=drivesdk","modified_roc":"115/12/11 16:01"},{"name":"A1_推薦偏見情境建模與公平性量測方法建置_查核報告_v3.pdf","relative_path":"A1_推薦偏見情境建模與公平性量測方法建置_查核報告_v3.pdf","kind":"查核報告","link":"https://drive.google.com/file/d/1Qswp5VOoqx_Y1iNFK9OhC3nOzPiziDXe/view?usp=drivesdk","modified_roc":"115/12/11 16:02"}]}},{"id":"A2","category":"A","work_item_id":"A2","work_item_name":"推薦候選生成與公平重排核心引擎研發","title":"推薦候選生成與公平重排核心引擎研發","checkpoint_weight_pct":6.0,"scheduled_month":"115/12","due_date":"115/12/31","due_iso":"2026-12-31","phase_span":{"start":"115/10","end":"115/12","months":["115/10","115/11","115/12"]},"description":"本查核點完成階段性候選生成、必要條件篩選及需求相關性排序功能，系統依使用者需求、位置／距離、營業狀態、活動資格及服務狀態篩選合格候選，再依需求相關性建立原始排序（B0），避免不符合條件之服務進入推薦結果。","indicators":"1. 候選條件至少涵蓋需求、位置／距離、營業狀態、活動資格及服務狀態 5 類。\n2. 固定測試案例之必要條件錯誤推薦率控制於5%以下。","acceptance":"1. 相關成果納入「候選生成與公平重排核心引擎測試報告」。","required_evidence":"1. 以候選清單、排除清單、過濾原因及排序紀錄進行查驗。\n2. 以固定題組逐案比對五類必要條件、預期合格候選及實際排除結果，測試報告列出必要條件錯誤推薦件數、檢核分母、錯誤率、排除原因與可重跑輸出。","lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目A2（推薦候選生成與公平重排核心引擎研發，權重12%）","january_checkpoint":false,"initial_status":1,"draft_uploaded":true,"review":{"short":"固定案例驗收數據、錯誤件數與分母、四類重排策略測試輸出；末頁簽章空白","have":["封面標題「查核點 A2 執行成果報告」（根目錄 PDF 檔名寫「執行成果進度稿」，全文未出現「進度稿」）。","候選排除、排序及公平重排已有程式版本（提交 34c9d8b），附圖 1–4。"],"pending":["固定案例驗收數據：摘要「固定案例驗收數據待提供」；表 1「A2 固定案例待驗」。","A2-02 固定案例逐題資料、預期候選、排除原因與排序輸出：「待工程輸出」。","A2-03 錯誤推薦件數、檢核分母、錯誤率及核心引擎測試報告：「待正式驗收批次」。","索引待補：固定題組、候選與排除清單、四類重排策略及錯誤率的件數和分母。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-12_A2_推薦候選生成與公平重排核心引擎研發","folder_link":"https://drive.google.com/drive/folders/1ATfVGCvegMTn0FWOhDAkQs4KdG9bXEMb","subfolders":[{"relative_path":"backup","link":"https://drive.google.com/drive/folders/1-qHYE8499zRi-qYUksro5PG2ZMrlJPR5"},{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1fxrLWle9RY2vHiXaEsxRS8hhjCe9gB85"}],"file_count_recursive":4,"files":[{"name":"A2_推薦候選生成與公平重排核心引擎研發_執行成果進度稿.pdf","relative_path":"backup/A2_推薦候選生成與公平重排核心引擎研發_執行成果進度稿.pdf","kind":"備份","link":"https://drive.google.com/file/d/1MfN6t1uyo1OTf_TAuO3NrY_DnB8uPfDT/view?usp=drivesdk","modified_roc":"115/12/11 16:08"},{"name":"A2_推薦候選生成與公平重排核心引擎研發_執行成果報告.docx","relative_path":"編輯與行政參考/A2_推薦候選生成與公平重排核心引擎研發_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/1uZFytcltn1P6J26r1lKjEXLp_bJgSAVk/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/15 11:18"},{"name":"A2_推薦候選生成與公平重排核心引擎研發_執行成果報告.pdf","relative_path":"編輯與行政參考/A2_推薦候選生成與公平重排核心引擎研發_執行成果報告.pdf","kind":"編輯與行政參考","link":"https://drive.google.com/file/d/1BBecPynPpzl5Mu6LWKnV110lYIdYwl75/view?usp=drivesdk","modified_roc":"115/12/15 11:18"},{"name":"A2_推薦候選生成與公平重排核心引擎研發_執行成果進度稿.pdf","relative_path":"A2_推薦候選生成與公平重排核心引擎研發_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/1Fe6_ZvTSYumq03-OWi1tlc6boVq9X7xn/view?usp=drivesdk","modified_roc":"115/12/15 11:25"}]}},{"id":"A3","category":"A","work_item_id":"A2","work_item_name":"推薦候選生成與公平重排核心引擎研發","title":"推薦候選生成與公平重排核心引擎研發","checkpoint_weight_pct":6.0,"scheduled_month":"116/3","due_date":"116/3/31","due_iso":"2027-03-31","phase_span":{"start":"116/1","end":"116/3","months":["116/1","116/2","116/3"]},"description":"本查核點完成推薦候選生成與公平重排核心引擎，在通過必要條件檢核之合格候選上，依需求相關程度套用熱門度、服務類型、較少曝光及多語等公平重排策略，並保留調整前後名次與理由，確保公平調整不會讓不合格服務進入推薦。","indicators":"1. 至少建置 4 類公平重排策略。\n2. 完成 1 份核心引擎測試紀錄。\n3. 固定測試案例之必要條件錯誤推薦率為5%以內；已確認不合格之服務於固定排除案例中均不得出現在最終推薦。","acceptance":"1. 完成需求、位置／距離、營業狀態、活動資格及服務狀態等必要條件之候選檢核與排除機制。\n2. 透過固定測試案例驗證候選生成、條件過濾與公平重排流程，並保留候選清單、排除原因及推薦 Log。\n3. 公平重排以已通過必要條件檢核之候選為輸入，保留原始名次、調整後名次、規則版本與調整理由，固定排除測試依預先標註之預期結果逐案驗證。","required_evidence":null,"lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目A2（推薦候選生成與公平重排核心引擎研發，權重12%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-03_A3_公平推薦演算法驗證與效能評估（第1階段）","folder_link":"https://drive.google.com/drive/folders/1IyfpD9sInj17dMoh-eWVaDhYk6R7e3Is","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"A4","category":"A","work_item_id":"A3","work_item_name":"公平推薦演算法驗證與效能評估","title":"公平推薦演算法驗證與效能評估","checkpoint_weight_pct":3.0,"scheduled_month":"116/4","due_date":"116/4/30","due_iso":"2027-04-30","phase_span":{"start":"116/2","end":"116/4","months":["116/2","116/3","116/4"]},"description":"本查核點完成階段性B0／B1控制測試，於固定測試條件下比較公平調整前後之推薦結果，就四類公平推薦情境產出曝光集中程度、較少曝光服務觸達、服務類型覆蓋及推薦品質之比較數值。","indicators":"1. 針對 4 類公平推薦情境產出曝光集中程度、較少曝光服務觸達、服務類型覆蓋及推薦品質之比較結果。\n2. 公平重排後Top-N需求符合率達85%以上，且相較原始排序下降不超過5個百分點，若未達成符合率可得提出改善方案以及歸因報告。","acceptance":"1. 相關成果納入「公平推薦演算法效能驗證報告」。","required_evidence":"1. 以 Before／After 測試紀錄、資料版本、模型版本及比較結果進行查驗。\n2. 比較表按4類情境列出適用樣本數、B0數值、B1數值、差異及證據索引，涵蓋曝光集中程度、較少曝光服務觸達、服務類型覆蓋及推薦品質。","lead_unit":"致理","cooperating_units":"紅番茄","source_note":"對應工作項目A3（公平推薦演算法驗證與效能評估，權重6%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-04_A3_公平推薦演算法驗證與效能評估（第2階段）","folder_link":"https://drive.google.com/drive/folders/1E_CgWhCx6GhxTjQTdvLSqqrucPkQciTk","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"A5","category":"A","work_item_id":"A3","work_item_name":"公平推薦演算法驗證與效能評估","title":"公平推薦演算法驗證與效能評估","checkpoint_weight_pct":3.0,"scheduled_month":"116/7","due_date":"116/7/31","due_iso":"2027-07-31","phase_span":{"start":"116/5","end":"116/7","months":["116/5","116/6","116/7"]},"description":"本查核點完成公平推薦演算法驗證與效能評估，以固定B0／B1測試條件及公開公平重排方法對照，驗證公平重排可降低曝光集中並提升較少曝光服務觸達，且推薦品質維持在可接受範圍。","indicators":"1. 公平重排後推薦曝光集中程度相較 B0 降低 20% 以上。\n2. 較少曝光服務觸達率相較 B0 提升 30% 以上。\n3. 完成必要條件檢核、異常推薦案件分析及改善紀錄，產出 1 份公平推薦演算法驗證報告。\n4. 公平重排後 Top-N 需求符合率達 85% 以上，且相較原始排序下降不超過 5 個百分點。","acceptance":"1. 依固定 B0／B1 測試條件，比較推薦曝光集中程度、較少曝光服務觸達及推薦品質。","required_evidence":"1. 以相同題組與候選條件列出至少1種公開公平重排方法（FA*IR）之比較結果；相對改善率遇B0為零時，列出原值與絕對差並註明相對值無法計算。","lead_unit":"致理","cooperating_units":"紅番茄","source_note":"對應工作項目A3（公平推薦演算法驗證與效能評估，權重6%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-07_A3_公平推薦演算法驗證與效能評估（第3階段）","folder_link":"https://drive.google.com/drive/folders/1ZkV0ucjObLn9uCqrFlfpwDJ7HARd1XWh","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"B1","category":"B","work_item_id":"B1","work_item_name":"場域資料模型與可信資料治理機制建置","title":"場域資料模型與可信資料治理機制建置","checkpoint_weight_pct":4.0,"scheduled_month":"115/11","due_date":"115/11/30","due_iso":"2026-11-30","phase_span":{"start":"115/9","end":"115/11","months":["115/9","115/10","115/11"]},"description":"本查核點完成場域資料模型與可信資料治理機制建置，將店家／服務、活動、文化、營業、預約、語言及服務狀態等場域資料整理為統一資料結構，並為每筆資料建立來源、確認時間、有效期限、版本及可信狀態等治理欄位，確保進入推薦與RAG之資料可追溯、可查核。","indicators":"1. 完成 1 套場域資料模型及 1 份資料字典，涵蓋店家／服務、活動、文化、營業、預約、語言及服務狀態等資料。\n2. 具備資料來源、最後確認時間、有效期限、版本及可信狀態等 5 類治理欄位。","acceptance":"1. 完成 1 份「場域資料模型與可信資料治理規格書」。","required_evidence":"1. 以 Schema、資料字典、資料表及版本紀錄進行查驗。\n2. 從店家、服務及活動資料抽查資料來源、最後確認時間、有效期限、版本及可信狀態五類欄位，留存同版本之資料字典、資料樣本及欄位核對與異動紀錄。","lead_unit":"紅番茄","cooperating_units":"致理、海安協會","source_note":"對應工作項目B1（場域資料模型與可信資料治理機制建置，權重4%）","january_checkpoint":false,"initial_status":2,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-11_B1_場域資料模型與可信資料治理機制建置","folder_link":"https://drive.google.com/drive/folders/1I328XaBjSTnak3WLIf3nVZTX1TD_Vpn6","subfolders":[{"relative_path":"02_B1_資料治理","link":"https://drive.google.com/drive/folders/1z-9BJWBhJsAuTxTNqjHPJgdpKFNmoX4l"}],"file_count_recursive":3,"files":[{"name":"B1_場域資料模型與可信資料治理機制建置_執行成果報告.pdf","relative_path":"02_B1_資料治理/B1_場域資料模型與可信資料治理機制建置_執行成果報告.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1pQgpHxzuP13UUlzgyAnMmzTvmmQfo3SA/view?usp=drivesdk","modified_roc":"115/12/11 13:22"},{"name":"B1_場域資料模型與可信資料治理機制建置_執行成果報告_2026-12-14修訂.docx","relative_path":"02_B1_資料治理/B1_場域資料模型與可信資料治理機制建置_執行成果報告_2026-12-14修訂.docx","kind":"報告可編輯檔(docx)","link":"https://docs.google.com/document/d/1-Rcvwm9yDwtymsl_iScCvya2HDgVKK9O/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/14 09:20"},{"name":"後台資料表設計與資料規範_v1_1151211.pdf","relative_path":"後台資料表設計與資料規範_v1_1151211.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1iEC2N1aWC1gxdFpa1x_jO3bN-p4z1uxn/view?usp=drivesdk","modified_roc":"115/12/11 15:07"}]}},{"id":"B2","category":"B","work_item_id":"B2","work_item_name":"核准知識庫與RAG服務建置","title":"核准知識庫與RAG服務建置","checkpoint_weight_pct":4.0,"scheduled_month":"115/12","due_date":"115/12/31","due_iso":"2026-12-31","phase_span":{"start":"115/10","end":"115/12","months":["115/10","115/11","115/12"]},"description":"本查核點完成核准知識庫與RAG服務建置，將經確認之場域資料轉為可供AI檢索之知識來源，並限制RAG僅能檢索核准資料，使AI回覆與推薦理由均以可追溯之場域事實為依據。","indicators":"1. 建立 1 套核准場域知識庫及 RAG 服務，至少納入 30 筆可推薦／可查詢服務資料。","acceptance":"1. 各筆資料均可回溯核准來源，RAG 檢索範圍限於經確認之可信資料。\n2. 完成 1 份「核准知識庫與 RAG 服務建置測試報告」。","required_evidence":"1. 以知識庫清單、RAG 檢索 Log 及來源紀錄進行查驗。","lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目B2（核准知識庫與RAG服務建置，權重4%）","january_checkpoint":false,"initial_status":1,"draft_uploaded":true,"review":{"short":"至少 30 筆正式核准服務清單、來源及檢索紀錄；末頁簽章空白","have":["封面標題「查核點 B2 執行成果報告」。","已建立發布與混合檢索機制；12/7 工程紀錄載 10 家店家共 138 題問答發布（以問答為計數單位，不是核准服務數），附圖 1–6。"],"pending":["核准服務筆數須依正式清冊認列：表 1「現有來源未列可認列的正式服務總數」；表 2 正式 RAG 有效服務「尚待清冊彙計」。","B2-02 有效服務清冊與核准來源（按服務 ID 去重）：「待提供正式匯出」。","B2-03 RAG 檢索紀錄、來源、版本與建置測試報告：「待提供抽樣輸出」。","索引待補：至少 30 筆正式核准服務清單、來源及檢索紀錄。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-12_B2_核准知識庫與RAG服務建置","folder_link":"https://drive.google.com/drive/folders/1IDY_H13h7pR2DtW2nFfnODXa46Ox3p8D","subfolders":[{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1tubGlWXa8MolaMpg4YM44x5B-mzPcu5k"}],"file_count_recursive":2,"files":[{"name":"B2_核准知識庫與 RAG 服務建置_執行成果報告.docx","relative_path":"編輯與行政參考/B2_核准知識庫與 RAG 服務建置_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/122kT1-CB3moCRMo1K86PSqcPcunl4ioy/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/11 12:23"},{"name":"B2_核准知識庫與 RAG 服務建置_執行成果進度稿.pdf","relative_path":"B2_核准知識庫與 RAG 服務建置_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/19_RACN79M6znYwJULv5P6VKbDLd-z89i/view?usp=drivesdk","modified_roc":"115/12/11 14:52"}]}},{"id":"B3","category":"B","work_item_id":"B3","work_item_name":"多語知識一致性治理機制建置","title":"多語知識一致性治理機制建置","checkpoint_weight_pct":3.0,"scheduled_month":"115/12","due_date":"115/12/31","due_iso":"2026-12-31","phase_span":{"start":"115/10","end":"115/12","months":["115/10","115/11","115/12"]},"description":"本查核點完成多語知識一致性治理機制建置，建立中文、英文、日文之欄位映射與同步更新機制，確保營業時間、活動狀態及服務資格等核心事實在三種語言間一致，避免多語旅客取得不一致資訊。","indicators":"1. 至少 10 筆核心店家／活動／服務資料完成中英日三語對照。\n2. 營業時間、活動狀態、服務資格等核心事實之三語一致率達 100%。","acceptance":"1. 完成中文、英文、日文 3 種語言之欄位映射及同步更新機制。","required_evidence":"1. 以三語對照表、差異檢核及同步更新紀錄進行查驗，完成 1 份「多語知識一致性治理測試報告」。","lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目B3（多語知識一致性治理機制建置，權重3%）","january_checkpoint":false,"initial_status":1,"draft_uploaded":true,"review":{"short":"至少 10 筆核准三語對照、同步紀錄及核心事實一致率；末頁簽章空白","have":["封面標題「查核點 B3 執行成果報告」。","跨店推薦開發版本支援中、英、日三語回覆，附多語基準與圖 1–3。"],"pending":["三語對照資料：表 1「11 家盤點中的英、日核准版各 0 家」（A1 12/9 盤點）。","核心事實一致率：「未取得三語正式核對批次」。","B3-02 正式三語對照、共同資料 ID 與店家或協會核准紀錄：「待提供正式清冊」。","B3-03 核心事實三語差異表、同步更新紀錄與測試報告：「待提供逐項結果」。","索引待補：至少 10 筆核准三語對照、同步紀錄及核心事實一致率。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-12_B3_多語知識一致性治理機制建置","folder_link":"https://drive.google.com/drive/folders/1B0Y6O5Jsu4eqP73yEVdALpRU-isnexkr","subfolders":[{"relative_path":"backup","link":"https://drive.google.com/drive/folders/1KkpOTpkaEVuS8Xc_uKHCDVqd5tt8Dvh6"},{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1Gp2Oio7AIiZ7EybC4aFOYH8iPcnVU23z"}],"file_count_recursive":3,"files":[{"name":"B3_多語知識一致性治理機制建置_執行成果進度稿.pdf","relative_path":"backup/B3_多語知識一致性治理機制建置_執行成果進度稿.pdf","kind":"備份","link":"https://drive.google.com/file/d/1erbHhgJnfncpZnbwyPLlGRIRw0XBKEc3/view?usp=drivesdk","modified_roc":"115/12/11 14:52"},{"name":"B3_多語知識一致性治理機制建置_執行成果報告.docx","relative_path":"編輯與行政參考/B3_多語知識一致性治理機制建置_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/1Rn1xpWyUiOiwRhdY6z7i36dyvyVvmr2h/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/15 11:17"},{"name":"B3_多語知識一致性治理機制建置_執行成果進度稿.pdf","relative_path":"B3_多語知識一致性治理機制建置_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/1O4bTiOgd_I1f20WBzsGVLMB3-qX09w7k/view?usp=drivesdk","modified_roc":"115/12/15 11:24"}]}},{"id":"B4","category":"B","work_item_id":"B4","work_item_name":"資料回報、校正與異動管理機制建置","title":"資料回報、校正與異動管理機制建置","checkpoint_weight_pct":2.0,"scheduled_month":"116/5","due_date":"116/5/31","due_iso":"2027-05-31","phase_span":{"start":"116/2","end":"116/5","months":["116/2","116/3","116/4","116/5"]},"description":"完成階段性資料回報、校正與異動處理機制，固定測試案例可完成「回報、確認、修正、版本更新與RAG同步處理程序，測試完成率達100%；以異動前後資料、版本紀錄、操作紀錄及RAG同步Log進行查驗，相關成果納入「資料回報與異動管理測試報告」。","indicators":"固定測試案例「回報、確認、修正、版本更新與RAG同步」處理程序測試完成率達100%。","acceptance":"完成階段性資料回報、校正與異動處理機制；相關成果納入「資料回報與異動管理測試報告」。","required_evidence":"以異動前後資料、版本紀錄、操作紀錄及RAG同步Log進行查驗。","lead_unit":"紅番茄","cooperating_units":"致理、海安協會","source_note":"對應工作項目B4（資料回報、校正與異動管理機制建置，權重4%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-05_B4_資料回報、校正與異動管理機制建置（第1階段）","folder_link":"https://drive.google.com/drive/folders/1spSv1zOfwT2zQkgI-9v9MfAQs-1zT4rJ","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"B5","category":"B","work_item_id":"B4","work_item_name":"資料回報、校正與異動管理機制建置","title":"資料回報、校正與異動管理機制建置","checkpoint_weight_pct":2.0,"scheduled_month":"116/8","due_date":"116/8/31","due_iso":"2027-08-31","phase_span":{"start":"116/6","end":"116/8","months":["116/6","116/7","116/8"]},"description":"本查核點完成資料回報、校正與異動管理機制之正式場域驗證，確認試營運期間之正式資料校正案件均完整留痕，並可由後台追溯資料來源、版本與異動歷程。","indicators":"1. 完成 1 份資料治理與異動管理驗證紀錄。","acceptance":"1. 試營運期間正式資料校正案件均具回報、確認、修正、版本更新、RAG 同步及異動紀錄。\n2. 可由後台追溯資料來源、版本與異動歷程。","required_evidence":"1. 驗證紀錄列出試營運期間正式校正案件總數、具完整留痕案件數及比率，完整留痕比率須達100%；期間無正式案件時，列案件數為0並附查詢佐證。","lead_unit":"紅番茄","cooperating_units":"致理、海安協會","source_note":"對應工作項目B4（資料回報、校正與異動管理機制建置，權重4%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-08_B4_資料回報、校正與異動管理機制建置（第2階段）","folder_link":"https://drive.google.com/drive/folders/1tZXYkqx9iuFC8ipRYUNY7Z8HbP8no0Kx","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"C1","category":"C","work_item_id":"C1","work_item_name":"Edge／Cloud雲邊協同與即時運算服務建置","title":"Edge／Cloud雲邊協同與即時運算服務建置","checkpoint_weight_pct":5.0,"scheduled_month":"116/1","due_date":"116/1/31","due_iso":"2027-01-31","phase_span":{"start":"115/10","end":"116/1","months":["115/10","115/11","115/12","116/1"]},"description":"本查核點完成Edge／Cloud雲邊協同與即時運算服務建置，明確劃分地端即時處理與雲端AI運算之分工，建立服務路由、資料交換及異常處理機制，使推薦服務於不同運算環境間穩定運作。","indicators":"1. 完成 1 套可運行之 Edge／Cloud 協同架構，明確定義 Edge 即時處理、Cloud AI 運算、服務路由、資料交換及異常處理機制。\n2. 固定服務路由與結果回傳測試案例通過率達 100%。","acceptance":"1. 完成 1 份「Edge／Cloud 協同架構與部署報告」。","required_evidence":null,"lead_unit":"紅番茄","cooperating_units":"德好將、致理","source_note":"【1月查核點】若期中審查為116/1/20，須於審查前完成；對應工作項目C1（Edge／Cloud雲邊協同與即時運算服務建置，權重5%）","january_checkpoint":true,"initial_status":1,"draft_uploaded":true,"review":{"short":"GB10 進場點交、116/1 實機聯測、固定案例路由與回傳通過數及分母；末頁簽章空白","vendor":"另附德好將期中工作報告草案 v1.0","have":["封面標題「查核點 C1 執行成果報告」。","已取得雲端端點與部署紀錄，附圖 1–4。","德好將期中工作報告（「v1.0（草案，供甲方審查）」，審核欄「【待簽核】」）：已交付六項 C1 前置資料（場域需求盤點、GB10 進場與點交資料、網路電力與測試環境條件、本地 AI API 規格 v0.9、初步雲邊路由策略初稿、中英日 24 個固定測試案例）。"],"pending":["GB10 現地整合與固定案例實測：「待提供」。","固定案例通過率：「未取得對應 C1 的固定實測批次」。","C1-02 德好將進場單、配置評測、本地 API、路由與中英日案例：「待併入廠商技術資料」。","C1-03 聯測原始紀錄與 Edge／Cloud 協同架構與部署報告：「待提供現地測試結果」。","德好將報告：GB10「設備未進場」，進場條件 10 項均為「待現勘」或「【待填】」；運轉驗證待聯測，固定案例「執行待 116 年 1 月」；附錄 E 列 24 案執行結果、C1 通過率與降級恢復時間為「待測」。","索引待補：GB10 進場點交及實機測試；固定案例路由與回傳、降級與恢復，並確認實際通過數及分母。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"116-01_C1_Edge／Cloud雲邊協同與即時運算服務建置（1月查核點）","folder_link":"https://drive.google.com/drive/folders/1XTQTz7RVD8i66NH3TXIxr51hLBEqL8KX","subfolders":[{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1D7kPXbSOcJA-j_1Fq8W0r6eC_Cs3n288"}],"file_count_recursive":3,"files":[{"name":"01_德好將_場域邊緣AI部署與雲邊協同運算委託研究_期中工作報告_20261211.pdf","relative_path":"編輯與行政參考/01_德好將_場域邊緣AI部署與雲邊協同運算委託研究_期中工作報告_20261211.pdf","kind":"編輯與行政參考","link":"https://drive.google.com/file/d/1dSIJjEOPk28auJDkXUaNzhjFBiBssEBo/view?usp=drivesdk","modified_roc":"115/12/11 13:02"},{"name":"C1_Edge－Cloud 雲邊協同與即時運算服務建置_執行成果報告.docx","relative_path":"編輯與行政參考/C1_Edge－Cloud 雲邊協同與即時運算服務建置_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/1vPwNwXO1hZ56-pv9_yThI6HTieSfcBMT/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/11 12:23"},{"name":"C1_Edge－Cloud 雲邊協同與即時運算服務建置_執行成果進度稿.pdf","relative_path":"C1_Edge－Cloud 雲邊協同與即時運算服務建置_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/1BsqZQMIL5O2qj6Jgv1fLpzAsqyPXELOD/view?usp=drivesdk","modified_roc":"115/12/11 14:52"}]}},{"id":"C2","category":"C","work_item_id":"C2","work_item_name":"LINE與Chain in APP智慧服務入口整合","title":"LINE與Chain in APP智慧服務入口整合","checkpoint_weight_pct":4.0,"scheduled_month":"115/12","due_date":"115/12/31","due_iso":"2026-12-31","phase_span":{"start":"115/10","end":"115/12","months":["115/10","115/11","115/12"]},"description":"本查核點完成LINE與Chain in APP兩個智慧服務入口整合，使旅客可透過既有熟悉之數位入口使用查詢、推薦、服務／活動資訊及行動入口等功能，且兩入口共用同一套後端AI推薦、RAG及場域資料服務。","indicators":"1. 至少支援查詢、推薦、服務／活動資訊及行動入口等 4 類核心功能。\n2. 固定核心服務操作測試案例通過率 100%。","acceptance":"1. 兩入口共用一致之後端 AI 推薦、RAG 及場域資料服務。","required_evidence":"1. 以兩入口實際操作畫面、請求及回傳紀錄及共同使用之資料版本進行查驗。","lead_unit":"紅番茄","cooperating_units":"雲之道、致理","source_note":"對應工作項目C2（LINE與Chain in APP智慧服務入口整合，權重4%）","january_checkpoint":false,"initial_status":1,"draft_uploaded":true,"review":{"short":"雙入口四類實機操作、同版請求回傳與通過數；末頁簽章空白","have":["封面標題「查核點 C2 執行成果報告」。","LINE 已留有開發測試紀錄；Chain in APP 有介接規格（12/7）及海安圈介面成果（12/8），附圖 1–8。"],"pending":["雙入口正式聯測：表 1「正式版雙入口仍須聯測」。","固定案例通過率：「未取得雙入口的核對分母與結果」。","C2-02 正式雙入口四類核心功能的逐案操作畫面：「待共同聯測」。","C2-03 兩入口請求回傳、共用版本及通過分母：「待提供驗收結果」。","索引待補：LINE、Chain in APP 的四類實機操作及同版請求回傳、通過數。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-12_C2_LINE與Chain in APP智慧服務入口整合","folder_link":"https://drive.google.com/drive/folders/1YqCOY8Jy9tYvDGSoY_PUhJLRHp9O6qK2","subfolders":[{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1laABFnrxiPhUU5GjlRlSjbiR4rfd6JGb"}],"file_count_recursive":2,"files":[{"name":"C2_LINE 與 Chain in APP 智慧服務入口整合_執行成果報告.docx","relative_path":"編輯與行政參考/C2_LINE 與 Chain in APP 智慧服務入口整合_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/1xYKiJR7tCr4o76kVr0RWcs9Q1yXH2qer/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/11 12:23"},{"name":"C2_LINE 與 Chain in APP 智慧服務入口整合_執行成果進度稿.pdf","relative_path":"C2_LINE 與 Chain in APP 智慧服務入口整合_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/1o5jyqbbVNaHUCjwURgMrA1zpUKZHmYFM/view?usp=drivesdk","modified_roc":"115/12/11 14:52"}]}},{"id":"C3","category":"C","work_item_id":"C3","work_item_name":"場域數位服務與即時資訊服務整合","title":"場域數位服務與即時資訊服務整合","checkpoint_weight_pct":2.0,"scheduled_month":"115/11","due_date":"115/11/30","due_iso":"2026-11-30","phase_span":{"start":"115/10","end":"115/11","months":["115/10","115/11"]},"description":"本查核點完成階段性場域數位服務與即時資訊串接，將營業狀態、活動狀態及服務可用性等場域即時資訊介接至系統，並留存來源與更新時間，供推薦判斷使用。","indicators":"1. 至少完成 3 類場域即時資訊介接，包括營業狀態、活動狀態、服務可用性等資訊。","acceptance":"1. 相關成果納入「場域即時資訊服務整合測試報告」。","required_evidence":"1. 以 API 回傳資料、資料來源、更新時間及系統畫面進行查驗。\n2. 以店家或協會回報、確認、更新及逾期案例核對三類場域資訊，留存原始回報、來源及時間、狀態版本、後台操作紀錄、API回傳與前端結果。","lead_unit":"紅番茄","cooperating_units":"致理、海安協會","source_note":"對應工作項目C3（場域數位服務與即時資訊服務整合，權重4%）","january_checkpoint":false,"initial_status":2,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-11_C3_場域數位服務與即時資訊服務整合","folder_link":"https://drive.google.com/drive/folders/1Vv7WdOK_cq8K2wSTSdjRgQ2ptXRo0zcx","subfolders":[{"relative_path":"03_C3_即時服務整合","link":"https://drive.google.com/drive/folders/1NmKD2ukTrSvHkhn5HaClb5aKxon6NppV"},{"relative_path":"03_C3_即時服務整合/入口實拍_1151211","link":"https://drive.google.com/drive/folders/1blffWy9PiOfYIINa-m-VUIaHc35Zh1XO"}],"file_count_recursive":5,"files":[{"name":"01_活動官網首頁.png","relative_path":"03_C3_即時服務整合/入口實拍_1151211/01_活動官網首頁.png","kind":"截圖","link":"https://drive.google.com/file/d/1MJBBYQYzkeo25NBaoGRUmFzsnPFTTCJY/view?usp=drivesdk","modified_roc":"115/12/11 14:25"},{"name":"02_店家後台登入頁.png","relative_path":"03_C3_即時服務整合/入口實拍_1151211/02_店家後台登入頁.png","kind":"截圖","link":"https://drive.google.com/file/d/1uvEXmzN9_3g-IpibKR2wk8N4TOug4-S_/view?usp=drivesdk","modified_roc":"115/12/11 14:25"},{"name":"03_單店聊天入口.png","relative_path":"03_C3_即時服務整合/入口實拍_1151211/03_單店聊天入口.png","kind":"截圖","link":"https://drive.google.com/file/d/1Oi8yDfoEHRlP1XNVgxXJyozNbchBS7pO/view?usp=drivesdk","modified_roc":"115/12/11 14:25"},{"name":"C3_場域數位服務與即時資訊服務整合_執行成果報告.pdf","relative_path":"03_C3_即時服務整合/C3_場域數位服務與即時資訊服務整合_執行成果報告.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1sU9uvABVgI0Ao534NxG8F3-3tF9fK1CR/view?usp=drivesdk","modified_roc":"115/12/11 14:42"},{"name":"C3_場域數位服務與即時資訊服務整合_執行成果報告_2026-12-14修訂.docx","relative_path":"03_C3_即時服務整合/C3_場域數位服務與即時資訊服務整合_執行成果報告_2026-12-14修訂.docx","kind":"報告可編輯檔(docx)","link":"https://docs.google.com/document/d/17lJDnamnKlMb5bR8Wgp-aDb2e63MNZND/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/14 09:20"}]}},{"id":"C4","category":"C","work_item_id":"C3","work_item_name":"場域數位服務與即時資訊服務整合","title":"場域數位服務與即時資訊服務整合","checkpoint_weight_pct":2.0,"scheduled_month":"116/4","due_date":"116/4/30","due_iso":"2027-04-30","phase_span":{"start":"115/12","end":"116/4","months":["115/12","116/1","116/2","116/3","116/4"]},"description":"完成「場域數位服務與即時資訊服務整合」，建置1套場域即時資訊整合機制，固定測試案例之資訊正確回傳率達95%以上；以API Log、資料來源、時間戳記及測試結果進行查驗，完成1份「場域即時資訊服務整合測試報告」。","indicators":"固定測試案例之資訊正確回傳率達95%以上。","acceptance":"建置1套場域即時資訊整合機制；完成1份「場域即時資訊服務整合測試報告」。","required_evidence":"以API Log、資料來源、時間戳記及測試結果進行查驗。","lead_unit":"紅番茄","cooperating_units":"致理、海安協會","source_note":"對應工作項目C3（場域數位服務與即時資訊服務整合，權重4%）；C4與C5內容、指標（正確回傳率≥95%）及報告名稱幾乎相同，C3報告亦同名；建議區隔","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-04_C4_預約、活動與行動服務介接整合（第1階段）","folder_link":"https://drive.google.com/drive/folders/1FHo_k-67e3PwgXGcJdNaEIKdCnpjL7zP","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"C5","category":"C","work_item_id":"C4","work_item_name":"預約、活動與行動服務介接整合","title":"場域數位服務與即時資訊服務整合","checkpoint_weight_pct":4.0,"scheduled_month":"116/6","due_date":"116/6/30","due_iso":"2027-06-30","phase_span":{"start":"116/3","end":"116/6","months":["116/3","116/4","116/5","116/6"]},"description":"本查核點完成場域數位服務與即時資訊服務整合，建立場域即時資訊整合機制，確保推薦時所使用之場域資訊正確且即時回傳。","indicators":"1. 建置 1 套場域即時資訊整合機制。\n2. 固定測試案例之資訊正確回傳率達 95% 以上。","acceptance":null,"required_evidence":"1. 以 API Log、資料來源、時間戳記及測試結果進行查驗，完成 1 份「場域即時資訊服務整合測試報告」。","lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目C4（預約、活動與行動服務介接整合，權重4%）；甘特圖置於工作項目C4（預約、活動與行動服務介接），但內容為即時資訊整合；行動服務介接目前無對應查核點","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-06_C4_預約、活動與行動服務介接整合（第2階段）","folder_link":"https://drive.google.com/drive/folders/1Qdy19EtCLv58CJmfEKlb0DOgNr2GHXSK","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"D1","category":"D","work_item_id":"D1","work_item_name":"可解釋推薦理由生成機制建置","title":"可解釋推薦理由生成機制建置","checkpoint_weight_pct":3.0,"scheduled_month":"116/3","due_date":"116/3/31","due_iso":"2027-03-31","phase_span":{"start":"116/1","end":"116/3","months":["116/1","116/2","116/3"]},"description":"本查核點完成可解釋推薦理由生成機制建置，系統可依需求符合、即時服務狀態及位置／服務條件等因子產生推薦理由，並連結可信資料來源，於LINE及Chain in APP兩種入口呈現。","indicators":"1. 完成 1 套推薦理由生成機制，至少涵蓋需求符合、即時服務狀態及位置／服務條件等 3 類解釋因子。\n2. 固定案例推薦理由產出完整率達 95% 以上。","acceptance":"1. 推薦理由可連結可信資料來源，並支援 LINE 及 Chain in APP 兩種入口呈現。\n2. 完成 1 份「可解釋推薦理由機制測試報告」。","required_evidence":null,"lead_unit":"紅番茄、致理","cooperating_units":"—","source_note":"對應工作項目D1（可解釋推薦理由生成機制建置，權重3%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-03_D1_可解釋推薦理由生成機制建置","folder_link":"https://drive.google.com/drive/folders/1n826so2k_fJsviSScV5JzYrBzO6QSwHK","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"D2","category":"D","work_item_id":"D2","work_item_name":"AI推薦稽核軌跡與追溯機制建置","title":"AI推薦稽核軌跡與追溯機制建置","checkpoint_weight_pct":2.0,"scheduled_month":"115/12","due_date":"115/12/31","due_iso":"2026-12-31","phase_span":{"start":"115/10","end":"115/12","months":["115/10","115/11","115/12"]},"description":"本查核點完成階段性AI推薦稽核資料模型，使每一次推薦事件之查詢條件、候選集合、過濾結果、資料版本、原始排序、公平重排結果、Top-N及推薦理由均可被記錄，作為後續稽核與追溯之基礎。","indicators":null,"acceptance":"1. 可記錄查詢條件、候選集合、過濾結果、資料版本、原始排序、公平重排結果、Top-N 及推薦理由等核心資訊。\n2. 相關成果納入「AI 推薦稽核與追溯測試報告」。","required_evidence":"1. 以稽核 Schema 及推薦事件樣本進行查驗。\n2. 抽查之推薦事件樣本，上述8項核心資訊均有紀錄；未執行或不適用之欄位應有狀態與原因，抽查表列樣本數與實際紀錄結果，並附事件識別碼或匯出紀錄。","lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目D2（AI推薦稽核軌跡與追溯機制建置，權重4%）","january_checkpoint":false,"initial_status":1,"draft_uploaded":true,"review":{"short":"事件去識別匯出、八欄抽查與回放、完整率；末頁簽章空白","have":["封面標題「查核點 D2 執行成果報告」。","12/7 開發版本已納入推薦事件留痕並提供單筆回放，附圖 1–4。"],"pending":["期中欄位完整率：「未取得正式樣本分母與逐欄結果」。","D2-02 稽核 Schema、去識別事件與八欄抽查表：「待提供事件匯出」。","D2-03 樣本數、各欄完整情形及追溯測試報告：「待提供正式抽查結果」。","索引待補：事件去識別匯出、八欄抽樣與回放、完整率。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-12_D2_AI推薦稽核軌跡與追溯機制建置","folder_link":"https://drive.google.com/drive/folders/1qN-hxFq03z2clDVvVQUOvP_7joHKdAYR","subfolders":[{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1B9E2iMlQU3Y5WKAAjVAaCMmyC3_fOwb9"}],"file_count_recursive":2,"files":[{"name":"D2_AI 推薦稽核軌跡與追溯機制建置_執行成果報告.docx","relative_path":"編輯與行政參考/D2_AI 推薦稽核軌跡與追溯機制建置_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/1KsWjmvdJ0ii1tzo5mwfXpgR2R9FKh6_B/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/11 12:23"},{"name":"D2_AI 推薦稽核軌跡與追溯機制建置_執行成果進度稿.pdf","relative_path":"D2_AI 推薦稽核軌跡與追溯機制建置_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/1Wt9EjO1E6_J4P2HFukGtpxIi1Dmf8bvY/view?usp=drivesdk","modified_roc":"115/12/11 14:52"}]}},{"id":"D3","category":"D","work_item_id":"D2","work_item_name":"AI推薦稽核軌跡與追溯機制建置","title":"AI推薦稽核與追溯機制","checkpoint_weight_pct":2.0,"scheduled_month":"116/4","due_date":"116/4/30","due_iso":"2027-04-30","phase_span":{"start":"116/1","end":"116/4","months":["116/1","116/2","116/3","116/4"]},"description":"完成AI推薦稽核與追溯機制，推薦事件可完整保留查詢條件、候選集合、過濾結果、資料版本、原始排序、公平重排結果、最終Top-N及推薦理由等必要資訊；正式抽查之必要稽核欄位紀錄完整率達99%以上，並可由後台依推薦事件進行追溯查詢。","indicators":"正式抽查之必要稽核欄位紀錄完整率達99%以上。","acceptance":"推薦事件可完整保留查詢條件、候選集合、過濾結果、資料版本、原始排序、公平重排結果、最終Top-N及推薦理由；可由後台依推薦事件追溯查詢。","required_evidence":"稽核欄位抽查表、推薦事件匯出紀錄、後台追溯查詢畫面。","lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目D2（AI推薦稽核軌跡與追溯機制建置，權重4%）；D3與D4內容幾乎相同（稽核追溯、完整率≥99%），建議擇一改寫","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-04_D3_公平性與推薦品質治理儀表板建置","folder_link":"https://drive.google.com/drive/folders/10iqx6gmdhX9sNLvnqRSW-sX7QfjxUtJ-","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"D4","category":"D","work_item_id":"D3","work_item_name":"公平性與推薦品質治理儀表板建置","title":"AI推薦稽核與追溯機制","checkpoint_weight_pct":3.0,"scheduled_month":"116/5","due_date":"116/5/31","due_iso":"2027-05-31","phase_span":{"start":"116/2","end":"116/5","months":["116/2","116/3","116/4","116/5"]},"description":"本查核點完成AI推薦稽核與追溯機制，推薦事件之必要資訊可完整保留，並可由後台依推薦事件回查資料版本、候選、過濾條件及公平重排結果。","indicators":"1. 正式抽查之必要稽核欄位紀錄完整率達 99% 以上。","acceptance":"1. 推薦事件可完整保留查詢條件、候選集合、過濾結果、資料版本、原始排序、公平重排結果、最終 Top-N 及推薦理由等必要資訊。\n2. 可由後台依推薦事件進行追溯查詢。","required_evidence":null,"lead_unit":"致理、紅番茄","cooperating_units":"—","source_note":"對應工作項目D3（公平性與推薦品質治理儀表板建置，權重3%）；甘特圖置於工作項目D3（治理儀表板），內容卻是稽核追溯，與D3重複","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-05_D4_人工覆核、推薦規則與持續改善機制建置（第1階段）","folder_link":"https://drive.google.com/drive/folders/1WDBzOyUdxA4FP1t5ryVumcTLWBf-JW8C","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"D5","category":"D","work_item_id":"D4","work_item_name":"人工覆核、推薦規則與持續改善機制建置","title":"公平性與推薦品質治理儀表板建置","checkpoint_weight_pct":3.0,"scheduled_month":"116/8","due_date":"116/8/31","due_iso":"2027-08-31","phase_span":{"start":"116/4","end":"116/8","months":["116/4","116/5","116/6","116/7","116/8"]},"description":"本查核點完成公平性與推薦品質治理儀表板建置，以儀表板呈現曝光集中、較少曝光服務觸達、服務類型覆蓋、多語差異、推薦品質及服務狀態等治理指標，並可下鑽查詢個別推薦事件。","indicators":"1. 建置 1 套 AI 推薦治理儀表板，至少呈現曝光集中、較少曝光服務觸達、服務類型覆蓋、多語差異、推薦品質及服務狀態等資訊。","acceptance":"1. 具推薦事件下鑽查詢功能。","required_evidence":"1. 以 Dashboard 及實際指標資料進行查驗，完成 1 份「公平推薦治理儀表板建置報告」。\n2. 選定相同觀測期間、資料版本及篩選條件，以系統原始事件重算指標，核對儀表板數值、樣本數及事件查詢結果一致，並保存原始事件匯出、重算結果與操作畫面。","lead_unit":"紅番茄","cooperating_units":"致理","source_note":"對應工作項目D4（人工覆核、推薦規則與持續改善機制建置，權重3%）；甘特圖置於工作項目D4（人工覆核），內容卻是治理儀表板；人工覆核目前無對應查核點","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-08_D4_人工覆核、推薦規則與持續改善機制建置（第2階段）","folder_link":"https://drive.google.com/drive/folders/1-sn0vvaNslzL30HWJHV9B1mj9uY9qW7N","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"E1","category":"E","work_item_id":"E1","work_item_name":"場域盤點、Baseline建立與系統導入","title":"場域盤點、Baseline建立與系統導入","checkpoint_weight_pct":5.0,"scheduled_month":"115/11","due_date":"115/11/30","due_iso":"2026-11-30","phase_span":{"start":"115/9","end":"115/11","months":["115/9","115/10","115/11"]},"description":"本查核點完成海安街區場域盤點、導入前Baseline建立與系統部署，盤點場域服務與資料現況，以固定測試規格量測導入前之推薦表現，並完成系統部署及操作說明，作為後續試營運與成效比較之起點。","indicators":"1. 完成 1 份場域服務與資料盤點。\n2. 完成 1 套 Baseline 測試規格及 1 份導入前 Baseline 報告。\n3. 完成 1 次場域系統部署，並辦理至少 2 場操作／教育說明。","acceptance":null,"required_evidence":"1. 以盤點資料、Baseline、部署紀錄及場域確認資料進行查驗，完成 1 份「場域盤點、Baseline 與系統導入報告」。\n2. 導入前基準報告依固定題組與候選快照列出B0之曝光集中度、較少曝光服務觸達率、Top-N需求符合率及必要條件錯誤推薦率，每項數值附量測日期、樣本範圍、資料版本及原始輸出；可取得之既有場域營運資料另列統計期間及來源。","lead_unit":"紅番茄、致理","cooperating_units":"海安協會（驗證）","source_note":"對應工作項目E1（場域盤點、Baseline建立與系統導入，權重5%）","january_checkpoint":false,"initial_status":2,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-11_E1_場域盤點、Baseline建立與系統導入","folder_link":"https://drive.google.com/drive/folders/1IoG3xvOxmH1V0cYC_RJOF90AREKlKzw7","subfolders":[{"relative_path":"04_E1_場域導入","link":"https://drive.google.com/drive/folders/1wNVNgdOA79CB_K4ltnlU33e-VFgpaakk"}],"file_count_recursive":5,"files":[{"name":"E1_名冊及健康檢查摘要_1151211.pdf","relative_path":"04_E1_場域導入/E1_名冊及健康檢查摘要_1151211.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1vevdw0rLUf-w8gZwBHhE8EEE31hvdKoT/view?usp=drivesdk","modified_roc":"115/12/11 14:48"},{"name":"E1_名冊更正說明_1151211.pdf","relative_path":"04_E1_場域導入/E1_名冊更正說明_1151211.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1HNz-bzTDEDCtssRv2BxVCiJIUhslbMBd/view?usp=drivesdk","modified_roc":"115/12/11 15:28"},{"name":"E1_場域盤點、Baseline 建立與系統導入_執行成果報告.pdf","relative_path":"04_E1_場域導入/E1_場域盤點、Baseline 建立與系統導入_執行成果報告.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1MJZO8cY_-SjxgsgBcoCE1g16_9QZ7eIY/view?usp=drivesdk","modified_roc":"115/12/11 16:08"},{"name":"E1_場域盤點、Baseline 建立與系統導入_執行成果報告_2026-12-14修訂.docx","relative_path":"04_E1_場域導入/E1_場域盤點、Baseline 建立與系統導入_執行成果報告_2026-12-14修訂.docx","kind":"報告可編輯檔(docx)","link":"https://docs.google.com/document/d/1_7dfokhlUI724SxPSaBDMhLfhJXng3K_/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/15 11:17"},{"name":"E1_操作與教育說明教材包_1151215_教材核對版.pdf","relative_path":"04_E1_場域導入/E1_操作與教育說明教材包_1151215_教材核對版.pdf","kind":"佐證／報告","link":"https://drive.google.com/file/d/1UwHQ88GCHIj5FFAzBnwKMUuxTnTkkf3r/view?usp=drivesdk","modified_roc":"115/12/11 13:59"}]}},{"id":"E2","category":"E","work_item_id":"E2","work_item_name":"四大AI公平推薦情境試營運與運行監測","title":"四大AI公平推薦情境試營運與運行監測","checkpoint_weight_pct":3.0,"scheduled_month":"116/1","due_date":"116/1/31","due_iso":"2027-01-31","phase_span":{"start":"115/10","end":"116/1","months":["115/10","115/11","115/12","116/1"]},"description":"本查核點於2026海安聖誕節進行AI公平推薦POC實證，以多語活動資訊、主題服務推薦及新／較少曝光服務觸達為主要驗證內容，於真實活動場域檢驗系統之公平推薦效果與多語服務能力。","indicators":"1. 至少納入 10 個候選服務及 3 類以上服務類型。\n2. 累積 300 筆有效推薦查詢。","acceptance":"1. 保留中、英、日不同語言之查詢、候選及推薦結果。","required_evidence":"1. 以系統 Log、候選清單、多語推薦紀錄及場域確認資料進行查驗，完成 1 份「2026 海安聖誕節 AI 公平推薦 POC 實證報告」。\n2. 有效查詢依承辦確認之服務時段與去重規則認列；對可重現之活動推薦事件，以相同查詢、合格候選、資料及狀態快照重跑B0與B1，列出較少曝光服務觸達率及服務類型覆蓋之數值、差異、適用樣本數與排除原因。\n3. 保存原始事件、候選清單、狀態版本及中、英、日推薦結果，並記載活動實際部署環境、入口版本與可服務時段；正式E2實證報告於活動結束後彙整，涵蓋提前開放期間及12月25日至26日活動期間之服務與認列紀錄。","lead_unit":"紅番茄、致理","cooperating_units":"海安協會（驗證）","source_note":"【1月查核點】若期中審查為116/1/20，須於審查前完成；對應工作項目E2（四大AI公平推薦情境試營運與運行監測，權重9%）；聖誕活動12/25–26結束後彙整；若期中審查為116/1/20，報告時程偏緊","january_checkpoint":true,"initial_status":1,"draft_uploaded":true,"review":{"short":"12/25–26 聖誕活動實測結算、正式場域清冊、300 筆有效查詢及三語紀錄；末頁簽章空白","have":["封面標題「查核點 E2 執行成果報告」。","已建立聖誕活動實證準備與開發資料（活動入口、服務清冊草稿 12 項／5 類、推薦事件紀錄設計），附圖 1–4。"],"pending":["正式結果依實際活動紀錄認列；活動檔期 115/12/25–12/26，在資料截止日 12/11 之後。","有效推薦查詢：「正式統計尚未結算」。","E2-02 活動正式候選清冊、版本、場域確認及服務期間：「依活動與現地驗證結果採認」。","E2-03 每日去識別事件、有效查詢合計、三語紀錄及 B0／B1 比較：「依活動紀錄彙計」。","索引待補：正式場域清冊與認列資料，至少 10 候選、3 類服務、300 筆有效查詢及三語紀錄，附 B0／B1 對照。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"116-01_E2_四大AI公平推薦情境試營運與運行監測（第1階段）（1月查核點）","folder_link":"https://drive.google.com/drive/folders/1EapCeukFYgY2wDGVBCfCWlwqoU6lv8-p","subfolders":[{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1pB2S-mycnFelKKNaJ8TQMhpoLSQvmB9R"}],"file_count_recursive":2,"files":[{"name":"E2_四大 AI 公平推薦情境試營運與運行監測_執行成果報告.docx","relative_path":"編輯與行政參考/E2_四大 AI 公平推薦情境試營運與運行監測_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/1P7uOdDjI2eKPKCOHsvvdk00Mue-vTo4C/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/11 16:07"},{"name":"E2_四大 AI 公平推薦情境試營運與運行監測_執行成果進度稿.pdf","relative_path":"E2_四大 AI 公平推薦情境試營運與運行監測_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/1qGtgMMCEr3VAEk6uflz-6Epgj91YTZ10/view?usp=drivesdk","modified_roc":"115/12/11 16:07"}]}},{"id":"E3","category":"E","work_item_id":"E2","work_item_name":"四大AI公平推薦情境試營運與運行監測","title":"四大AI公平推薦情境試營運與運行監測","checkpoint_weight_pct":3.0,"scheduled_month":"116/4","due_date":"116/4/30","due_iso":"2027-04-30","phase_span":{"start":"116/2","end":"116/4","months":["116/2","116/3","116/4"]},"description":"完成即時需求公平推薦、多語公平推薦、尖峰時段分流及新／較少曝光服務公平推薦等四大應用情境4／4上線與場域驗證準備，完成率100%；各情境具操作畫面、系統推薦紀錄及場域確認資料，並自本查核點起啟動正式連續試營運與運行監測。","indicators":"四大應用情境4／4上線，完成率100%。","acceptance":"即時需求公平推薦、多語公平推薦、尖峰時段分流及新／較少曝光服務公平推薦上線與場域驗證準備；自本查核點起啟動正式連續試營運與運行監測。","required_evidence":"各情境操作畫面、系統推薦紀錄及場域確認資料。","lead_unit":"紅番茄、致理","cooperating_units":"海安協會（驗證）","source_note":"對應工作項目E2（四大AI公平推薦情境試營運與運行監測，權重9%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-04_E3_KPI成效驗證與跨場域複製模式評估（第1階段）","folder_link":"https://drive.google.com/drive/folders/1vsUAV4d4MtlADy6xXJB52wvIymQ5_gZZ","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"E4","category":"E","work_item_id":"E2","work_item_name":"四大AI公平推薦情境試營運與運行監測","title":"四大AI公平推薦情境試營運與運行監測","checkpoint_weight_pct":3.0,"scheduled_month":"116/7","due_date":"116/7/31","due_iso":"2027-07-31","phase_span":{"start":"116/5","end":"116/7","months":["116/5","116/6","116/7"]},"description":"本查核點於2027端午或夏季活動檔期進行AI公平推薦實證，以尖峰時段、即時營運狀態及替代服務推薦為主要驗證內容，檢驗系統於熱門服務不可用時之排除與替代推薦能力，並確認正式場域服務已連續試營運。","indicators":"1. 至少納入 10 個候選服務，累積 300 筆有效推薦查詢。\n2. 截至本查核點，正式場域服務已連續試營運至少 3 個月，並完成至少 3 份試營運月報。","acceptance":"1. 完整記錄不可用服務排除及替代推薦結果。","required_evidence":"1. 以系統 Log、不可用／替代推薦紀錄、月報及場域確認資料進行查驗，完成 1份「2027 端午或夏季活動檔期 AI 公平推薦實證報告」。\n2. 實證報告附不可用服務錯誤推薦率之基準與實證數值，比較使用同一錯誤定義及分母口徑，列錯誤件數、檢核樣本數、服務狀態快照、排除原因及替代清單。","lead_unit":"紅番茄、致理","cooperating_units":"海安協會（驗證）","source_note":"對應工作項目E2（四大AI公平推薦情境試營運與運行監測，權重9%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-07_E2_四大AI公平推薦情境試營運與運行監測（第2階段）","folder_link":"https://drive.google.com/drive/folders/18jbOg9jyY3ugqXqtWzupivio6NBRR6ku","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"E5","category":"E","work_item_id":"E3","work_item_name":"KPI成效驗證與跨場域複製模式評估","title":"KPI成效驗證與跨場域複製模式評估","checkpoint_weight_pct":3.0,"scheduled_month":"116/8","due_date":"116/8/31","due_iso":"2027-08-31","phase_span":{"start":"116/5","end":"116/8","months":["116/5","116/6","116/7","116/8"]},"description":"本查核點於2027暑期觀光／主題活動檔期進行綜合實證，整合四大AI公平推薦情境進行計畫後期應用驗證，並完成各項公平性與推薦品質指標之整合分析。","indicators":"1. 至少納入 15 個候選服務及 4 類以上服務類型。\n2. 累積 400 筆有效推薦查詢。","acceptance":"1. 完成曝光集中、較少曝光服務觸達、多語差異、推薦品質及服務狀態等整合分析。","required_evidence":"1. 以系統後台資料、KPI 計算結果及場域確認資料進行查驗，完成 1 份「2027 暑期觀光／主題活動 AI 公平推薦實證暨階段成效分析報告」。\n2. 成效分析報告依相同指標定義列出B0與活動實測數值、樣本數、資料版本與適用情境，並附推薦紀錄及計算依據。","lead_unit":"致理、紅番茄","cooperating_units":"海安協會（驗證）","source_note":"對應工作項目E3（KPI成效驗證與跨場域複製模式評估，權重6%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-08_E3_KPI成效驗證與跨場域複製模式評估（第2階段）","folder_link":"https://drive.google.com/drive/folders/18gtj4on7fwDCcjmVYhseKfvqdViSrlHQ","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"E6","category":"E","work_item_id":"E3","work_item_name":"KPI成效驗證與跨場域複製模式評估","title":"KPI成效驗證與跨場域複製模式評估","checkpoint_weight_pct":3.0,"scheduled_month":"116/9","due_date":"116/9/30","due_iso":"2027-09-30","phase_span":{"start":"116/9","end":"116/9","months":["116/9"]},"description":"本查核點完成全案場域實證與KPI成效驗證，彙整Baseline、連續試營運、月報及三場活動檔期之實證資料，確認公平重排之量化目標達成，並產出跨場域導入／複製指引。","indicators":"1. 彙整 Baseline、至少 3 個月連續試營運、至少 3 份試營運月報及 3 場活動／主題檔期實證資料。\n2. 公平重排後推薦曝光集中程度相較 B0 降低 20% 以上，較少曝光服務觸達率相較 B0 提升 30% 以上。\n3. 產出 1 份場域實證暨 KPI 成效報告及 1 份跨場域導入／複製指引。","acceptance":"1. 完成四大 AI 公平推薦情境 4／4 驗證。\n2. 彙整必要條件異常推薦、推薦品質、多語、即時資訊及治理指標之實證結果，透過系統紀錄、場域確認及學研分析完成最終驗證。","required_evidence":"1. 期末成效報告附指標對照表，逐項列基準值、目標值、實測值、差異、比較條件與證據編號；不同檔期依各自實證範圍標記。","lead_unit":"致理、紅番茄","cooperating_units":"海安協會（驗證）","source_note":"對應工作項目E3（KPI成效驗證與跨場域複製模式評估，權重6%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-09_E3_KPI成效驗證與跨場域複製模式評估（第3階段）","folder_link":"https://drive.google.com/drive/folders/1Nblh4I_Rl84y6a3eJJw-RnhROI3N08d3","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"F1","category":"F","work_item_id":"F1","work_item_name":"AI服務資安架構、身分權限與API安全建置","title":"AI服務資安架構、身分權限與API安全建置","checkpoint_weight_pct":3.0,"scheduled_month":"115/12","due_date":"115/12/31","due_iso":"2026-12-31","phase_span":{"start":"115/10","end":"115/12","months":["115/10","115/11","115/12"]},"description":"本查核點完成AI服務資安架構、身分權限與API安全建置，建立身分驗證、角色權限、API安全、通訊加密及金鑰管理等核心安全控制，防止未經授權之存取。","indicators":"1. 建立身分驗證、RBAC 角色權限、API 安全、通訊加密及金鑰管理等至少 5 類核心安全控制。\n2. 固定未授權存取測試案例阻擋率 100%。","acceptance":null,"required_evidence":"1. 以權限設定、API 測試、安全設定及系統 Log 進行查驗，完成 1 份「AI 服務資安架構與存取控制驗證報告」。","lead_unit":"紅番茄","cooperating_units":"維域、致理","source_note":"對應工作項目F1（AI服務資安架構、身分權限與API安全建置，權重3%）","january_checkpoint":false,"initial_status":1,"draft_uploaded":true,"review":{"short":"測試授權書用印、五類控制佐證、固定未授權存取測試結果與簽認；末頁簽章空白","vendor":"另附維域智慧期中工作報告草案 v1.0","have":["封面標題「查核點 F1 執行成果報告」。","已取得部分安全控制的工程紀錄（LINE webhook 驗簽、管理角色權限、稽核紀錄、公開介面存取控制），附圖 1–5。","維域期中工作報告（「v1.0（草案，供甲方審查）」，審核欄「【待簽核】」）：已交付資產清冊 12 類、測試授權書草案、緊急窗口與停止機制、資安白皮書規劃及第一階段設定檢核；設定檢核 48 項中符合 15、部分符合 5、待改善 6、待補佐證 22。"],"pending":["未授權測試阻擋率：「未取得固定測試結果」。","F1-02 維域白皮書規劃、資產範圍及第一階段設定檢核：「待取得第三方結果」。","F1-03 五類控制證據與未授權案例彙計、驗證報告：「待取得固定測試結果」。","維域表 3-3：5 類核心安全控制「其中 3 類達可判定程度，2 類待補佐證」；固定未授權存取測試「案例已定義；執行待授權書簽署後進行」。","維域報告：授權書尚未用印，建議甲方於 115/12/20 前完成用印與設定清單提供，「俾於 116 年 1 月完成 F1 補實」；22 項待補佐證「預計於 116 年 1 月 15 日前完成」。","索引待補：正式測試授權、五類控制佐證與固定案例阻擋件數、分母及簽認。","末頁「查核點負責人簽章」「計畫主持人簽章」欄空白。"],"cutoff":"115/12/11","source":"各查核點執行成果報告（資料截止 115/12/11）、00_主文與補正對照／00_後續八項查核資料索引（115/12/11）"},"drive":{"in_evidence_root":true,"folder_name":"(2026/12/15 繳交)115-12_F1_AI服務資安架構、身分權限與API安全建置","folder_link":"https://drive.google.com/drive/folders/1QayzEuJdZzLMJntUaA_kVAZ2rbCJEbio","subfolders":[{"relative_path":"編輯與行政參考","link":"https://drive.google.com/drive/folders/1cxCv6QCFWuMmF8iULLPq_3501ABLQ-IF"}],"file_count_recursive":3,"files":[{"name":"02_維域智慧_資訊安全顧問與檢測服務_期中工作報告_20261211.pdf","relative_path":"編輯與行政參考/02_維域智慧_資訊安全顧問與檢測服務_期中工作報告_20261211.pdf","kind":"編輯與行政參考","link":"https://drive.google.com/file/d/11v7D4sBOCta5VeuLBxqymPnql9NMItJo/view?usp=drivesdk","modified_roc":"115/12/11 13:04"},{"name":"F1_AI 服務資安架構、身分權限與 API 安全建置_執行成果報告.docx","relative_path":"編輯與行政參考/F1_AI 服務資安架構、身分權限與 API 安全建置_執行成果報告.docx","kind":"編輯與行政參考","link":"https://docs.google.com/document/d/18zn-l4A4z_i8j8l-z8OM-PDP9RXtL74O/edit?usp=drivesdk&ouid=101486734149822832447&rtpof=true&sd=true","modified_roc":"115/12/11 12:23"},{"name":"F1_AI 服務資安架構、身分權限與 API 安全建置_執行成果進度稿.pdf","relative_path":"F1_AI 服務資安架構、身分權限與 API 安全建置_執行成果進度稿.pdf","kind":"進度稿","link":"https://drive.google.com/file/d/1jr40fV1TT3gUxV6vJOK9MWCFA-CdGEhP/view?usp=drivesdk","modified_roc":"115/12/11 14:52"}]}},{"id":"F2","category":"F","work_item_id":"F2","work_item_name":"資料隱私與AI／RAG／Edge安全防護建置","title":"資料隱私與AI／RAG／Edge安全防護建置","checkpoint_weight_pct":4.0,"scheduled_month":"116/3","due_date":"116/3/31","due_iso":"2027-03-31","phase_span":{"start":"116/1","end":"116/3","months":["116/1","116/2","116/3"]},"description":"完成「資料隱私與AI／RAG／Edge安全防護建置」，完成資料最小化、保存／刪除、去識別化、AI輸入輸出、RAG授權及Edge／Cloud資料交換等安全控制，至少完成4類AI／資料安全情境測試，未授權敏感資料存取測試阻擋率100%；完成1份「資料隱私與AI／RAG／Edge安全測試報告」。","indicators":"至少4類AI／資料安全情境測試；未授權敏感資料存取測試阻擋率100%。","acceptance":"完成資料最小化、保存／刪除、去識別化、AI輸入輸出、RAG授權及Edge／Cloud資料交換等安全控制；完成1份「資料隱私與AI／RAG／Edge安全測試報告」。","required_evidence":"安全情境測試案例與結果、阻擋紀錄、安全測試報告。","lead_unit":"紅番茄","cooperating_units":"德好將、維域","source_note":"對應工作項目F2（資料隱私與AI／RAG／Edge安全防護建置，權重4%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-03_F2_資料隱私與AI／RAG／Edge安全防護建置","folder_link":"https://drive.google.com/drive/folders/1xGwNPsGB6D4PZwKLeugNZS5vMUtUg050","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"F3","category":"F","work_item_id":"F3","work_item_name":"弱點檢測、改善複驗與資安成果驗收","title":"弱點檢測、改善複驗與資安成果驗收","checkpoint_weight_pct":1.5,"scheduled_month":"116/6","due_date":"116/6/30","due_iso":"2027-06-30","phase_span":{"start":"116/4","end":"116/6","months":["116/4","116/5","116/6"]},"description":"完成階段性弱點檢測作業，針對本計畫網站、API及後臺系統完成至少1次系統弱點掃描與安全檢測，出具弱點掃描報告，並完成風險分級與缺失改善計畫；以弱點掃描報告、風險分級清單及改善追蹤表進行查驗，相關成果納入「AI服務資安驗證與改善複驗成果報告」。","indicators":"針對網站、API及後臺系統完成至少1次系統弱點掃描與安全檢測。","acceptance":"出具弱點掃描報告，完成風險分級與缺失改善計畫；相關成果納入「AI服務資安驗證與改善複驗成果報告」。","required_evidence":"以弱點掃描報告、風險分級清單及改善追蹤表進行查驗。","lead_unit":"紅番茄","cooperating_units":"維域（驗證）","source_note":"對應工作項目F3（弱點檢測、改善複驗與資安成果驗收，權重3%）；與F4報告同名，建議區分階段性與期末版","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-06_F3_弱點檢測、改善複驗與資安成果驗收（第1階段）","folder_link":"https://drive.google.com/drive/folders/1c1uWau2czsqBjvVxXgIryp_H24jXk6k_","subfolders":[],"file_count_recursive":0,"files":[]}},{"id":"F4","category":"F","work_item_id":"F3","work_item_name":"弱點檢測、改善複驗與資安成果驗收","title":"弱點檢測、改善複驗與資安成果驗收","checkpoint_weight_pct":1.5,"scheduled_month":"116/9","due_date":"116/9/30","due_iso":"2027-09-30","phase_span":{"start":"116/7","end":"116/9","months":["116/7","116/8","116/9"]},"description":"完成「弱點檢測、改善複驗與資安成果驗收」，依弱點掃描結果完成缺失改善及至少1次改善複驗，重大／高風險弱點改善率100%，並完成計畫期末企業資安評級更新；以複驗報告、改善紀錄及資安評級結果進行查驗，完成1份「AI服務資安驗證與改善複驗成果報告」。","indicators":"至少1次改善複驗；重大／高風險弱點改善率100%。","acceptance":"完成缺失改善及計畫期末企業資安評級更新；完成1份「AI服務資安驗證與改善複驗成果報告」。","required_evidence":"以複驗報告、改善紀錄及資安評級結果進行查驗。","lead_unit":"紅番茄","cooperating_units":"維域（驗證）","source_note":"對應工作項目F3（弱點檢測、改善複驗與資安成果驗收，權重3%）","january_checkpoint":false,"initial_status":0,"draft_uploaded":false,"review":null,"drive":{"in_evidence_root":false,"folder_name":"116-09_F3_弱點檢測、改善複驗與資安成果驗收（第2階段）","folder_link":"https://drive.google.com/drive/folders/16qnzUATUtimA72ToZ5S6H0yBqcAczFKG","subfolders":[],"file_count_recursive":0,"files":[]}}],"admin_milestones":[{"id":"工作計畫報告","due_date":"115/12/21","month":"115/12","status_text":"已完成：115/12/17 簽名用印完成，紙本正本當日寄出計畫辦公室","done":true,"drive_link":"https://drive.google.com/drive/folders/1jNiFGj9WZ38PvaR9SiL2z1XB_s1jVPzG","description":"繳交工作計畫報告：說明計畫執行規劃、WBS、查核點時程與人力配置；並回報115/11查核點（A1、B1、C3、E1）完成情形，12月查核點列為執行中。"},{"id":"期中審查","due_date":"116/2/20","month":"116/2","status_text":"日期待確認（甘特圖暫設 116/2/20；可能為 116/1/20）","done":false,"drive_link":"https://drive.google.com/drive/folders/10B0lbmrYSUJ6b1ADdqc7x8U7RXrQbaEG","description":"期中審查交付：彙整115/11～116/1已到期之12項查核點成果（A1、B1、C3、E1、A2、B2、B3、C2、D2、F1、C1、E2），並對照各分項KPI表「期中」欄目標說明達成情形。"},{"id":"期末報告","due_date":"116/10/30","month":"116/10","status_text":"繳交期限 116/10/30；期末審查日期待計畫辦公室通知","done":false,"drive_link":"https://drive.google.com/drive/folders/1jXnNbDv1Xlm_oP2XWN_aLpD2Jfn13hbD","description":"繳交期末報告：彙整全案30項查核點成果、核心量化指標與KPI達成情形、跨場域導入／複製指引。"}]}</script>
@@ -261,17 +226,14 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S=['未開始','進行中','已繳交'];
 const KEY='haian-checkpoint-progress-v1', TKEY='haian-theme';
-const CP=D.checkpoints, BY=Object.fromEntries(CP.map(c=>[c.id,c]));
-const MONTHS=D.months;
+const CP=D.checkpoints, BY=Object.fromEntries(CP.map(c=>[c.id,c])), CAT=Object.fromEntries(D.categories.map(k=>[k.id,k]));
 
-// ---------- state ----------
-let store={status:{},due:{},note:{}};
-let storageOK=true;
-try{const raw=localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); store=clean(o)||store;}}catch(e){storageOK=false;}
+// ---------- 儲存（格式與舊版相同，已勾選的進度會沿用） ----------
+let store={status:{},due:{},note:{}}, storageOK=true;
+try{const raw=localStorage.getItem(KEY); if(raw)store=clean(JSON.parse(raw))||store;}catch(e){storageOK=false;}
 function clean(o){
   if(!o||typeof o!=='object')return null;
-  const src=o.data&&typeof o.data==='object'?o.data:o;
-  const out={status:{},due:{},note:{}};
+  const src=o.data&&typeof o.data==='object'?o.data:o, out={status:{},due:{},note:{}};
   for(const c of CP){
     const s=src.status&&src.status[c.id]; if([0,1,2].includes(s))out.status[c.id]=s;
     const d=src.due&&src.due[c.id]; if(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d))out.due[c.id]=d;
@@ -279,281 +241,220 @@ function clean(o){
   }
   return out;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(store));storageOK=true;}catch(e){storageOK=false;} msg();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));storageOK=true;}catch(e){storageOK=false;}}
 
-const st=c=>store.status[c.id]??c.initial_status;
-const dueISO=c=>store.due[c.id]||c.due_iso;
-const note=c=>store.note[c.id]||'';
-const isoToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+// ---------- 日期 ----------
+const p2=n=>String(n).padStart(2,'0');
+const isoToday=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());};
 let today=isoToday();
-const late=c=>st(c)!==2&&dueISO(c)<today;
-const rocFromISO=s=>{const [y,m,d]=s.split('-').map(Number);return (y-1911)+'/'+m+'/'+d;};
-const rocMonth=m=>{const [y,mm]=m.split('/');return y+'/'+String(mm).padStart(2,'0');};
-const daysLate=c=>Math.round((new Date(today)-new Date(dueISO(c)))/864e5);
-const fmtW=w=>String(w)+'%';
+const roc=s=>{const [y,m,d]=s.split('-').map(Number);return (y-1911)+'/'+m+'/'+d;};
+const md=s=>{const [,m,d]=s.split('-').map(Number);return m+'/'+d;};
+const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const rocM2iso=m=>{const [y,mm]=m.split('/').map(Number);return (y+1911)+'-'+p2(mm)+'-01';};
+const rocD2iso=s=>{const [y,m,d]=s.split('/').map(Number);return (y+1911)+'-'+p2(m)+'-'+p2(d);};
+const mk=iso=>{const [y,m]=iso.split('-').map(Number);return (y-1911)+'/'+m;};
+const mi=iso=>{const [y,m]=iso.split('-').map(Number);return y*12+m-1;};
 
-// ---------- theme ----------
-function applyTheme(t){if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;}
-let theme='auto'; try{theme=localStorage.getItem(TKEY)||'auto';}catch(e){}
-applyTheme(theme);
+// ---------- 狀態 ----------
+const st=c=>store.status[c.id]??c.initial_status;
+const due=c=>store.due[c.id]||c.due_iso;
+const note=c=>store.note[c.id]||'';
+const late=c=>st(c)!==2&&due(c)<today;
+const ss=c=>late(c)?'l':st(c);
+const start=c=>rocM2iso(c.phase_span.start);
+const label=c=>late(c)?`${S[st(c)]}，逾期 ${days(due(c),today)} 天`:S[st(c)];
+const left=c=>{if(st(c)===2)return '已繳交';const n=days(today,due(c));return n<0?`逾期 ${-n} 天`:n===0?'今天到期':`剩 ${n} 天`;};
+
+// ---------- 主題 ----------
+const applyTheme=t=>{if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;};
+let theme='auto'; try{theme=localStorage.getItem(TKEY)||'auto';}catch(e){} applyTheme(theme);
 $('#theme').onclick=()=>{const dark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);theme=dark?'light':'dark';applyTheme(theme);try{localStorage.setItem(TKEY,theme);}catch(e){}};
 
-// ---------- header ----------
-$('#driveRoot').href=D.drive_root.link;
-function msg(){
-  let changed=CP.filter(c=>store.status[c.id]!==undefined&&store.status[c.id]!==c.initial_status).length+Object.keys(store.due).length+Object.keys(store.note).length;
-  $('#msg').textContent='資料基準日：115/12/18 雲端盤點'+(changed?'｜已在這個瀏覽器調整 '+changed+' 處':'')+(storageOK?'':'｜這個瀏覽器不能存檔，重新整理後會回到上次儲存的狀態');
-}
-function summary(){
-  const n=CP.length, done=CP.filter(c=>st(c)===2), doing=CP.filter(c=>st(c)===1).length, L=CP.filter(late).length;
-  const w=done.reduce((a,c)=>a+c.checkpoint_weight_pct,0);
-  const ws=Math.round(w*10)/10;
-  $('#sum').innerHTML=`<div><b>${done.length} / ${n}</b><span>已繳交</span></div><div><b>${ws}%</b><span>查核點完成比重</span></div><div><b>${doing}</b><span>進行中</span></div><div class="${L?'late0':''}"><b>${L}</b><span>逾期未完成</span></div>`;
-}
-
-// ---------- filters ----------
-$('#fc').insertAdjacentHTML('beforeend',D.categories.map(c=>`<option value="${c.id}">${c.id} ${esc(c.name)}</option>`).join(''));
-const F=()=>({c:$('#fc').value,s:$('#fs').value,q:$('#fq').value.trim().toLowerCase()});
-const filterOn=()=>{const f=F();return !!(f.c||f.s||f.q);};
+// ---------- 篩選 ----------
+let fs='', view='mon';
+$('#fc').insertAdjacentHTML('beforeend',D.categories.map(k=>`<option value="${esc(k.id)}">${esc(k.id)} ${esc(k.name)}</option>`).join(''));
+const on=()=>!!(fs!==''||$('#fc').value||$('#fq').value.trim());
 function match(c){
-  const f=F();
-  if(f.c&&c.category!==f.c)return false;
-  if(f.s==='late'){if(!late(c))return false;} else if(f.s!==''&&String(st(c))!==f.s)return false;
-  if(f.q){
-    const hay=[c.id,c.title,c.work_item_id,c.work_item_name,c.description,c.indicators,c.acceptance,c.required_evidence,c.drive.folder_name,c.review?['已附執行成果報告（驗收佐證待補）',c.review.short,...c.review.pending,...c.review.have].join(' '):'',...c.drive.files.map(x=>x.relative_path)].join(' ').toLowerCase();
-    if(!hay.includes(f.q))return false;
-  }
-  return true;
+  const k=$('#fc').value, q=$('#fq').value.trim().toLowerCase();
+  if(k&&c.category!==k)return false;
+  if(fs==='l'?!late(c):fs!==''&&st(c)!==+fs)return false;
+  return !q||[c.id,c.title,c.work_item_id,c.work_item_name,c.description,c.indicators,c.acceptance,c.required_evidence,c.lead_unit,c.cooperating_units,note(c),c.drive.folder_name,c.review?['已附執行成果報告（驗收佐證待補）',c.review.short,...c.review.pending,...c.review.have].join(' '):'',...c.drive.files.map(x=>x.relative_path)].join(' ').toLowerCase().includes(q);
 }
 
-// ---------- details html ----------
-const openSet=new Set();
-function txt(label,v){return v?`<div><h4>${label}</h4><div class="txt">${esc(v)}</div></div>`:'';}
-function reviewHTML(c){
-  const r=c.review; if(!r)return '';
-  return `<section class="rv"><h4>待補驗收佐證（12/18 逐檔複查）</h4>
-   <p class="rvlead">已附執行成果報告（資料截止 ${esc(r.cutoff)}）${r.vendor?'，'+esc(r.vendor):''}；正式驗收佐證與簽章尚待補齊。</p>
-   <div class="rvcols"><div><b>報告已載明的成果</b><ul>${r.have.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-   <div><b>待補項目</b><ul>${r.pending.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
-   <p class="rvsrc">來源：${esc(r.source)}${r.vendor?'，'+esc(r.vendor.replace('另附','')):''}。</p></section>`;
-}
-function detailHTML(c){
-  const d=c.drive;
-  const files=d.files.length?`<ul class="files">${d.files.map(f=>`<li><a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.relative_path)}</a><small>${esc(c.review&&f.kind==='進度稿'?'執行成果報告（檔名寫進度稿）':f.kind)}｜修改 ${esc(f.modified_roc)}（台北時間）</small></li>`).join('')}</ul>`:`<p class="mut">目前沒有檔案${d.in_evidence_root?'':'（此資料夾不在 115/12/18 盤點的佐證資料夾內，位於期末審查路徑下）'}。</p>`;
-  const folder=d.folder_link?`<p><a class="folder" href="${esc(d.folder_link)}" target="_blank" rel="noopener">📁 ${esc(d.folder_name)}</a></p>`:'';
-  const subs=d.subfolders&&d.subfolders.length?`<p class="mut" style="font-size:14px">子資料夾：${d.subfolders.map(s=>`<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.relative_path)}</a>`).join('、')}</p>`:'';
-  return `${reviewHTML(c)}
-  ${txt('查核內容及成果績效概述',c.description)}
-  <div class="cols">${txt('量化／應用指標',c.indicators)}${txt('驗收標準',c.acceptance)}</div>
-  ${txt('應備查核資料',c.required_evidence)}
-  <div class="cols"><div><h4>主責單位</h4>${esc(c.lead_unit||'—')}</div><div><h4>協同單位</h4>${esc(c.cooperating_units||'—')}</div><div><h4>對應工作項目</h4>${esc(c.work_item_id)} ${esc(c.work_item_name)}｜預定 ${esc(c.phase_span.start)}–${esc(c.phase_span.end)}</div></div>
-  ${note(c)?`<div><h4>備註</h4><div class="txt">${esc(note(c))}</div></div>`:''}
-  ${c.source_note?`<div><h4>甘特圖備註</h4><div class="txt mut">${esc(c.source_note)}</div></div>`:''}
-  <div><h4>雲端佐證（115/12/18 盤點，共 ${d.file_count_recursive} 個檔案）</h4>${folder}${subs}${files}</div>`;
+// ---------- 首屏 ----------
+$('#driveRoot').href=D.drive_root.link;
+function head(){
+  const L=CP.filter(late), done=CP.filter(c=>st(c)===2), open=CP.filter(c=>st(c)!==2&&due(c)>=today);
+  const past=CP.filter(c=>due(c)<today).length;
+  const a=L.length?`${L.length} 項逾期未繳交`:past?`到期的 ${past} 項都已繳交`:'目前沒有到期項目';
+  let b='';
+  if(open.length){const d=open.map(due).sort()[0], n=open.filter(c=>due(c)===d).length, k=days(today,d); b=`下一批 ${n} 項 ${md(d)} 到期，${k?`剩 ${k} 天`:'就是今天'}`;}
+  $('#h1').innerHTML=done.length===CP.length?`<span>${CP.length} 項查核點全部繳交</span>`:`<span>${a}</span><span>${b}</span>`;
+  const w=Math.round(done.reduce((t,c)=>t+c.checkpoint_weight_pct,0)*10)/10;
+  $('#fig').innerHTML=`<div><b>${done.length}<i> / ${CP.length}</i></b><small>查核點已繳交</small></div><div><b>${w}<i>%</i></b><small>完成比重</small></div>`;
+  const n=s=>CP.filter(c=>s==='l'?late(c):st(c)===s).length;
+  $('#chips').innerHTML=[['','全部',CP.length],['2',S[2],n(2)],['1',S[1],n(1)],['0',S[0],n(0)],['l','逾期',n('l')]].map(([v,t,k])=>`<button type="button" id="fs-${v||'a'}" data-fs="${v}" aria-pressed="${fs===v}">${v?`<i class="key" data-s="${v}"></i>`:''}${t}<b>${k}</b></button>`).join('');
+  $('#msg').textContent='資料基準日：115/12/18 雲端盤點';
+  const ch=CP.filter(c=>store.status[c.id]!==undefined&&store.status[c.id]!==c.initial_status).length+Object.keys(store.due).length+Object.keys(store.note).length;
+  $('#chg').textContent=storageOK?(ch?`已調整 ${ch} 處`:'沒有調整'):'無法存檔，重新整理會還原';
 }
 
-// ---------- tab 1 ----------
-let grp='cat';
-function triHTML(c){return `<div class="tri" role="group" aria-label="${c.id} 狀態">${S.map((s,i)=>`<button type="button" data-set="${c.id}" data-v="${i}" aria-pressed="${st(c)===i}">${s}</button>`).join('')}</div>`;}
-function badges(c){
-  const b=[];
-  if(c.draft_uploaded&&st(c)!==2)b.push(c.review?'<span class="bdg draft">已附執行成果報告（驗收佐證待補）</span>':'<span class="bdg draft">進度稿已上傳</span>');
-  else if(c.draft_uploaded)b.push(c.review?'<span class="bdg files">已附執行成果報告</span>':'<span class="bdg files">原為進度稿</span>');
-  const n=c.drive.file_count_recursive;
-  b.push(n?`<span class="bdg files">雲端 ${n} 個檔案</span>`:'<span class="bdg nofiles">雲端尚無檔案</span>');
-  if(c.january_checkpoint)b.push('<span class="bdg jan">1月查核點</span>');
-  if(late(c))b.push(`<span class="bdg late">逾期 ${daysLate(c)} 天</span>`);
-  if(store.due[c.id])b.push('<span class="bdg edit">已自訂到期日</span>');
-  if(note(c))b.push('<span class="bdg edit">有備註</span>');
-  return `<div class="badges">${b.join('')}</div>`;
+// ---------- 時程圖 ----------
+const A0=Math.min(...CP.map(c=>mi(start(c)))), N=Math.max(...D.admin_milestones.map(a=>mi(rocD2iso(a.due_date))),...CP.map(c=>mi(c.due_iso)))-A0+1;
+const xm=iso=>{const [y,m,d]=iso.split('-').map(Number);return Math.min(N,Math.max(0,mi(iso)-A0+d/new Date(y,m,0).getDate()));};
+const pc=v=>(v/N*100).toFixed(2)+'%';
+function map(){
+  const t=xm(today), inr=mi(today)>=A0&&mi(today)<A0+N;
+  const ms=Array.from({length:N},(_,i)=>{const k=A0+i, m=k%12+1, y=Math.floor(k/12)-1911;return `<span class="${k===mi(today)?'cur':''}">${i===0||m===1?`<em>${y} 年</em>`:''}<u>${m} 月</u></span>`;}).join('');
+  const line=(a,b)=>`<i style="left:${pc(a)};width:${pc(b-a)}"></i>${t>a?`<i class="el" style="left:${pc(a)};width:${pc(Math.min(t,b)-a)}"></i>`:''}`;
+  const lanes=D.categories.map(k=>{
+    const cs=CP.filter(c=>c.category===k.id).sort((a,b)=>due(a)<due(b)?-1:due(a)>due(b)?1:a.id<b.id?-1:1), gs=[];
+    for(const c of cs){const x=xm(due(c)), g=gs[gs.length-1]; if(g&&x-g.x<.45)g.c.push(c); else gs.push({x,c:[c]});}
+    const h=Math.max(...gs.map(g=>g.c.length))*35+13;
+    return `<div class="lane"><button type="button" class="ln" id="ln-${esc(k.id)}" data-cat="${esc(k.id)}" title="只看 ${esc(k.id)} ${esc(k.name)}"><b>${esc(k.id)}</b><span>${esc(k.name)}</span></button><div class="tr" style="min-height:${h}px">${line(Math.min(...cs.map(c=>mi(start(c))))-A0,gs[gs.length-1].x)}${gs.map(g=>`<div class="st" style="left:${pc(g.x)}">${g.c.map(c=>`<button type="button" class="disc${on()&&!match(c)?' dim':''}" id="d-${c.id}" data-s="${ss(c)}" data-open="${c.id}" data-tip="${c.id}" aria-label="${c.id} ${esc(c.title)}，${label(c)}，${roc(due(c))} 到期">${c.id}</button>`).join('')}</div>`).join('')}</div></div>`;
+  }).join('');
+  const adm=`<div class="lane"><div class="ln"><b>◆</b><span>行政里程碑</span></div><div class="tr" style="min-height:46px">${D.admin_milestones.map((a,i)=>`<a class="st" style="left:${pc(xm(rocD2iso(a.due_date)))}" href="${esc(a.drive_link)}" target="_blank" rel="noopener" data-adm="${i}" aria-label="${esc(a.id)}，${esc(a.status_text)}"><i class="dia${a.done?' ok':''}${/待確認/.test(a.status_text)?' tbc':''}"></i></a>`).join('')}</div></div>`;
+  $('#map').style.setProperty('--n',N);
+  $('#map').innerHTML=`<div class="ms"><i></i><div>${ms}</div></div>${lanes}${adm}${inr?`<div class="today" style="left:calc(var(--lw) + (100% - var(--lw) - var(--rp))*${(t/N).toFixed(5)})"><span>今天 ${md(today)}</span></div>`:''}`;
 }
-function rowHTML(c){
-  const op=openSet.has(c.id), L=late(c);
-  return `<article class="cp${L?' late':''}" data-cp="${c.id}">
-   <div class="row">
-    <label class="ck" title="勾選＝已繳交"><input type="checkbox" data-ck="${c.id}" ${st(c)===2?'checked':''} aria-label="${c.id} 已繳交"></label>
-    <button type="button" class="nm" data-open="${c.id}" aria-expanded="${op}"><span class="id">${c.id}</span><span class="t">${esc(c.title)}</span><span class="exp">${op?'▲ 收合':'▼ 詳情'}</span>${badges(c)}${c.review&&st(c)!==2?`<span class="pend">待補：${esc(c.review.short)}</span>`:''}</button>
-    <span class="w">比重 ${fmtW(c.checkpoint_weight_pct)}</span>
-    <span class="due${L?' late':''}">到期 ${esc(rocFromISO(dueISO(c)))}</span>
-    ${triHTML(c)}
-    <button type="button" class="ed" data-edit="${c.id}">編輯</button>
-   </div>
-   ${op?`<div class="det">${detailHTML(c)}</div>`:''}
-  </article>`;
+
+// ---------- 清單 ----------
+const first=s=>String(s||'').split('\n')[0].replace(/^\d+\.\s*/,'');
+function timing(c){
+  const d=due(c), s=start(c), sm=c.phase_span.start.split('/')[1], began=s<=today;
+  const pct=Math.round(Math.min(1,Math.max(0,days(s,today)/Math.max(1,days(s,d))))*100);
+  const done=st(c)===2, idle=st(c)===0&&began&&!late(c);
+  const txt=done?'':late(c)?`原執行期 ${sm} 月起`:began?(idle?`預定 ${sm} 月起執行，尚未開始`:`執行期已過 ${pct}%`):`預定 ${sm} 月起執行`;
+  return `<div class="tm${late(c)?' late':''}${idle?' warn':''}"><b>${md(d)}</b><span>${left(c)}</span>${done?'':`<i class="pb"><i style="width:${pct}%"></i></i><small>${txt}</small>`}</div>`;
 }
-function list(){
+const pick=(c,p)=>`<select class="pick" id="${p}-${c.id}" data-set="${c.id}" aria-label="${c.id} 狀態">${S.map((s,i)=>`<option value="${i}"${st(c)===i?' selected':''}>${s}</option>`).join('')}</select>`;
+function row(c){
+  const r=c.review&&st(c)!==2, n=c.drive.file_count_recursive;
+  const m=[`主責 ${esc(c.lead_unit||'—')}`,`比重 ${c.checkpoint_weight_pct}%`,n?`<a href="${esc(c.drive.folder_link)}" target="_blank" rel="noopener">雲端 ${n} 個檔案</a>`:'雲端尚無檔案'];
+  if(c.draft_uploaded&&st(c)!==2)m.push(c.review?'已附執行成果報告':'進度稿已上傳');
+  if(c.january_checkpoint)m.push('1 月查核點');
+  if(store.due[c.id])m.push('已自訂到期日');
+  return `<li class="cp"><label class="ck" title="勾選＝已繳交"><input type="checkbox" id="ck-${c.id}" data-ck="${c.id}"${st(c)===2?' checked':''} aria-label="${c.id} 已繳交"></label>
+  <button type="button" class="nm" id="nm-${c.id}" data-open="${c.id}"><span class="disc" data-s="${ss(c)}">${c.id}</span><span><span class="t">${esc(c.title)}</span>${st(c)===2?'':`<span class="g${r?' need':''}">${r?`<b>待補</b>${esc(c.review.short)}`:esc(first(c.indicators||c.acceptance||c.description))}</span>`}${note(c)?`<span class="g need">備註：${esc(note(c))}</span>`:''}</span></button>
+  ${timing(c)}${pick(c,'s')}<div class="meta">${m.map(x=>`<span>${x}</span>`).join('')}</div></li>`;
+}
+const admRow=a=>`<li class="cp adm"><i class="dia${a.done?' ok':''}"></i><div><div class="t">${esc(a.id)}</div><p>${esc(a.status_text)}</p></div><div class="tm"><b>${esc(a.due_date.replace(/^\d+\//,''))}</b><span>${a.done?'已完成':days(today,rocD2iso(a.due_date))>=0?`剩 ${days(today,rocD2iso(a.due_date))} 天`:'已過期限'}</span></div><a class="btn" href="${esc(a.drive_link)}" target="_blank" rel="noopener">資料夾</a></li>`;
+const byDue=(a,b)=>due(a)<due(b)?-1:due(a)>due(b)?1:a.id<b.id?-1:1;
+function groups(){
   const vis=CP.filter(match);
-  $('#none').hidden=vis.length>0;
-  let groups=[];
-  if(grp==='cat'){
-    groups=D.categories.map(k=>({title:`${k.id}．${k.name}`,sub:`分項權重 ${k.weight_pct}%`,items:vis.filter(c=>c.category===k.id)}));
-  }else{
-    const mk=s=>{const [y,m]=s.split('/').map(Number);return y*12+m;};
-    const ms=[...new Set(CP.map(c=>c.scheduled_month))].sort((a,b)=>mk(a)-mk(b));
-    groups=ms.map(m=>({title:`${rocMonth(m)} 到期`,sub:'',items:vis.filter(c=>c.scheduled_month===m)}));
-  }
-  $('#list').innerHTML=groups.filter(g=>g.items.length).map(g=>`<section class="grp"><div class="gh"><h3>${esc(g.title)}</h3>${g.sub?`<span class="mut">${esc(g.sub)}</span>`:''}<span class="cnt">已繳交 ${g.items.filter(c=>st(c)===2).length} / ${g.items.length}</span></div>${g.items.map(rowHTML).join('')}</section>`).join('');
+  if(view==='cat')return D.categories.map(k=>{const i=vis.filter(c=>c.category===k.id);return {n:i.length,h:`<h2>${esc(k.id)}</h2><h3>${esc(k.name)}</h3><p>權重 ${k.weight_pct}%，已繳交 ${i.filter(c=>st(c)===2).length} / ${i.length}</p>${seg(i)}`,r:i.map(row).join('')};});
+  const M={}; for(const c of vis)(M[mk(due(c))]??={c:[],a:[]}).c.push(c);
+  if(!on())for(const a of D.admin_milestones)(M[a.month]??={c:[],a:[]}).a.push(a);
+  return Object.keys(M).sort((a,b)=>mi(rocM2iso(a))-mi(rocM2iso(b))).map(m=>{
+    const {c,a}=M[m], [y,mm]=m.split('/'); c.sort(byDue);
+    return {n:c.length+a.length,h:`<h2>${mm} 月<small>${y} 年${m===mk(today)?'・本月':''}</small></h2>${c.length?`<p>${c.length} 項到期，已繳交 ${c.filter(x=>st(x)===2).length} 項</p>${seg(c)}`:''}<button type="button" class="btn" data-copy="${m}">複製${m===mk(today)?'本月':'這個月'}清單</button>`,r:c.map(row).join('')+a.map(admRow).join('')};
+  });
+}
+const seg=cs=>`<div class="seg" aria-hidden="true">${[...cs].sort((a,b)=>st(b)-st(a)).map(c=>`<i data-s="${ss(c)}"></i>`).join('')}</div>`;
+function list(){
+  const n=CP.filter(match).length, sch=view==='sch';
+  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+  $('#list').hidden=sch; $('#vg').hidden=!sch; $('#none').hidden=sch||n>0;
+  $('#finfo').hidden=!on(); $('#finfo span').textContent=`符合條件 ${n} / ${CP.length} 項`;
+  $('#list').innerHTML=groups().filter(g=>g.n).map(g=>`<section class="grp"><div class="gh">${g.h}</div><ul>${g.r}</ul></section>`).join('');
 }
 
-// ---------- tab 2 schedule ----------
-function schedule(){
-  const f=filterOn();
-  const head=`<colgroup><col class="c1"><col class="c2">${MONTHS.map(()=>'<col>').join('')}</colgroup>
-  <thead>
-   <tr><th rowspan="3" colspan="1">工作項目</th><th rowspan="3">計畫<br>權重%</th><th colspan="6">115年度</th><th colspan="9">116年度</th></tr>
-   <tr><th colspan="3">第三季</th><th colspan="3">第四季</th><th colspan="3">第一季</th><th colspan="3">第二季</th><th colspan="3">第三季</th></tr>
-   <tr>${MONTHS.map(m=>`<th>${+m.split('/')[1]}</th>`).join('')}</tr>
-  </thead>`;
-  const curM=(new Date().getFullYear()-1911)+'/'+(new Date().getMonth()+1);
-  let body='';
-  for(const k of D.categories){
-    body+=`<tr class="cat"><td class="nm2">${k.id}．${esc(k.name)}</td><td class="wt">${k.weight_pct}</td>${MONTHS.map(()=>'<td></td>').join('')}</tr>`;
-    for(const w of k.work_items){
-      const cells=MONTHS.map(m=>{
-        const on=w.months.includes(m);
-        const cps=w.checkpoints.filter(id=>BY[id].scheduled_month===m).map(id=>BY[id]);
-        const inner=cps.map(c=>`<button type="button" class="chip${late(c)?' late':''}${f&&!match(c)?' dim':''}" data-s="${st(c)}" data-detail="${c.id}" title="${c.id} ${esc(c.title)}｜${S[st(c)]}｜到期 ${esc(rocFromISO(dueISO(c)))}" aria-label="${c.id}，${S[st(c)]}，開啟詳情">${c.id}${late(c)?'<small>逾期</small>':''}</button>`).join(' ');
-        return `<td class="m${on?' on':''}${m===curM?' today':''}">${inner}</td>`;
-      }).join('');
-      body+=`<tr><td class="nm2">${w.id}．${esc(w.name)}</td><td class="wt">${w.weight_pct}</td>${cells}</tr>`;
-    }
-  }
-  const q=D.quarterly_progress;
-  body+=`<tr class="q"><td class="lbl">小計</td><td>100.0%</td>${q.map(x=>`<td colspan="3">${x.subtotal_pct}%</td>`).join('')}</tr>`;
-  body+=`<tr class="q"><td class="lbl">進度百分比累計</td><td></td>${q.map(x=>`<td colspan="3">${x.cumulative_pct}%</td>`).join('')}</tr>`;
-  $('#sch').innerHTML=head+'<tbody>'+body+'</tbody>';
+// ---------- 預定進度表 ----------
+function table(){
+  const Q=D.quarterly_progress, cur=mk(today), qn=['一','二','三','四'];
+  const ys=Object.entries(D.months.reduce((o,m)=>{const y=m.split('/')[0];o[y]=(o[y]||0)+1;return o;},{}));
+  const cell=(m,x,on)=>`<td class="m${on?' on':''}${m===cur?' cur':''}">${x}</td>`;
+  $('#sch').innerHTML=`<colgroup><col class="c1"><col class="c2">${D.months.map(()=>'<col>').join('')}</colgroup><thead><tr><th class="n" rowspan="3">工作項目</th><th rowspan="3">權重%</th>${ys.map(([y,n])=>`<th colspan="${n}">${y} 年度</th>`).join('')}</tr><tr>${Q.map(q=>`<th colspan="3">第${qn[Math.ceil(+q.months[0].split('/')[1]/3)-1]}季</th>`).join('')}</tr><tr>${D.months.map(m=>`<th${m===cur?' class="cur"':''}>${+m.split('/')[1]}</th>`).join('')}</tr></thead><tbody>`+
+  D.categories.map(k=>`<tr class="cat"><td class="n"><b>${esc(k.id)}</b>${esc(k.name)}</td><td>${k.weight_pct}</td><td colspan="${D.months.length}"></td></tr>`+k.work_items.map(w=>`<tr><td class="n"><b>${esc(w.id)}</b>${esc(w.name)}</td><td>${w.weight_pct}</td>${D.months.map(m=>cell(m,w.checkpoints.filter(i=>BY[i].scheduled_month===m).map(i=>{const c=BY[i];return `<button type="button" class="disc${on()&&!match(c)?' dim':''}" data-s="${ss(c)}" data-open="${c.id}" data-tip="${c.id}" aria-label="${c.id}，${label(c)}，開啟詳情">${c.id}</button>`;}).join(''),w.months.includes(m))).join('')}</tr>`).join('')).join('')+
+  `<tr class="q"><td class="n">經費小計</td><td>100%</td>${Q.map(q=>`<td colspan="3">${q.subtotal_pct}%</td>`).join('')}</tr><tr class="q"><td class="n">經費累計</td><td></td>${Q.map(q=>`<td colspan="3">${q.cumulative_pct}%</td>`).join('')}</tr></tbody>`;
   $('#schnotes').innerHTML=D.schedule_notes.map(n=>`<li>${esc(n.replace(/^\d+\.\s*/,''))}</li>`).join('');
 }
 
-// ---------- tab 3 timeline ----------
-function timeline(){
-  const ms=[...new Set([...CP.map(c=>c.scheduled_month),...D.admin_milestones.map(a=>a.month)])].sort((a,b)=>{const k=s=>{const [y,m]=s.split('/').map(Number);return y*12+m;};return k(a)-k(b);});
-  const curM=(new Date().getFullYear()-1911)+'/'+(new Date().getMonth()+1);
-  const vis=CP.filter(match);
-  $('#tl').innerHTML=ms.map(m=>{
-    const cps=vis.filter(c=>c.scheduled_month===m);
-    const adm=D.admin_milestones.filter(a=>a.month===m);
-    if(!cps.length&&!adm.length)return '';
-    if(filterOn()&&!cps.length)return '';
-    const done=cps.filter(c=>st(c)===2).length;
-    return `<section class="mon${m===curM?' now':''}" data-m="${m}"><div class="mh"><h3>${rocMonth(m)}</h3>${m===curM?'<span class="tag">本月</span>':''}<span class="mut">${cps.length?`查核點 ${cps.length} 項，已繳交 ${done} 項`:''}</span><span class="sp"><button type="button" class="sm" data-copy="${m}">複製本月清單</button></span></div>
-    <ul class="tl">${cps.map(c=>`<li class="${late(c)?'':''}"><i class="s${st(c)}">${st(c)===2?'✓':''}</i><button type="button" class="lk" data-detail="${c.id}"><b>${c.id}</b> ${esc(c.title)}<small>${S[st(c)]}${c.draft_uploaded&&st(c)!==2?(c.review?'｜已附執行成果報告（驗收佐證待補）':'｜進度稿已上傳'):''}｜比重 ${fmtW(c.checkpoint_weight_pct)}${note(c)?'｜備註：'+esc(note(c)):''}</small></button><span class="rt${late(c)?' due late':''}">${late(c)?'逾期｜':''}到期 ${esc(rocFromISO(dueISO(c)))}</span></li>`).join('')}
-    ${adm.map(a=>`<li class="adm${a.done?' done':''}"><i>${a.done?'✓':'◆'}</i><span><b>${esc(a.id)}</b><small>${esc(a.status_text)}</small></span><span class="rt">${esc(a.due_date)}</span></li>`).join('')}</ul></section>`;
-  }).join('')||'<p>找不到符合的查核點。</p>';
-}
-function monthText(m){
-  const cps=CP.filter(c=>c.scheduled_month===m&&match(c));
-  const adm=D.admin_milestones.filter(a=>a.month===m);
-  return `【海安補助案】${rocMonth(m)} 到期清單\n`+cps.map(c=>`　${st(c)===2?'✓':'□'} ${c.id} ${c.title}｜${S[st(c)]}${c.draft_uploaded&&st(c)!==2?(c.review?'（已附執行成果報告，驗收佐證待補）':'（進度稿已上傳）'):''}｜到期 ${rocFromISO(dueISO(c))}${late(c)?'｜逾期':''}`).join('\n')+(adm.length?(cps.length?'\n':'')+adm.map(a=>`　${a.done?'✓':'◆'} ${a.id}｜${a.status_text}｜${a.due_date}`).join('\n'):'');
-}
-async function copyText(t){try{await navigator.clipboard.writeText(t);toast('已複製，可以貼到 Lark');}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'已複製，可以貼到 Lark':'無法複製，請改用截圖');}}
-
-// ---------- toast ----------
-let tt;
-function toast(m,undo){const t=$('#toast');t.firstChild.textContent=m;t.lastChild.hidden=!undo;t.lastChild.onclick=()=>{t.hidden=true;undo&&undo();};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000);}
-
-// ---------- status changes ----------
-function snapshot(id){return {s:store.status[id],d:store.due[id],n:store.note[id]};}
-function restore(id,p){for(const [k,v] of [['status',p.s],['due',p.d],['note',p.n]]){if(v===undefined)delete store[k][id];else store[k][id]=v;}}
-function setStatus(id,v,quiet){
-  const c=BY[id], old=st(c); if(old===v)return;
-  const prev=snapshot(id);
-  if(v===c.initial_status)delete store.status[id]; else store.status[id]=v;
-  save();paint();
-  if(!quiet)toast(`${id}：${S[old]} → ${S[v]}`,()=>{restore(id,prev);save();paint();});
-}
-
-// ---------- edit dialog ----------
+// ---------- 詳情 ----------
 let cur=null;
-function openEdit(id){
-  cur=id; const c=BY[id];
-  $('#dt').textContent=`${id} ${c.title}`;
-  $('#ddue').value=dueISO(c);
-  $('#dorig').textContent=`原定到期日：${c.due_date}`+(store.due[id]?`｜目前自訂為 ${rocFromISO(store.due[id])}`:'');
-  $('#dnote').value=note(c);
-  $('#dlg').showModal();
+const sec=(h,v)=>v?`<section><h3>${h}</h3><div class="txt">${esc(v)}</div></section>`:'';
+function review(c){
+  const r=c.review; if(!r)return '';
+  return `<section class="rv"><h3>待補驗收佐證（12/18 逐檔複查）</h3><p>已附執行成果報告（資料截止 ${esc(r.cutoff)}）${r.vendor?'，'+esc(r.vendor):''}；正式驗收佐證與簽章尚待補齊。</p>
+  <h4>待補項目</h4><ul>${r.pending.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>報告已載明的成果</h4><ul>${r.have.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <small>來源：${esc(r.source)}${r.vendor?'，'+esc(r.vendor.replace('另附','')):''}。</small></section>`;
 }
-$('#dx').onclick=()=>$('#dlg').close();
-$('#dclr').onclick=()=>{if(cur)$('#ddue').value=BY[cur].due_iso;};
-$('#df').onsubmit=ev=>{ev.preventDefault();if(!cur)return;const id=cur,c=BY[id],prev=snapshot(id);
-  const d=$('#ddue').value, n=$('#dnote').value.trim();
-  if(d&&d!==c.due_iso)store.due[id]=d; else delete store.due[id];
-  if(n)store.note[id]=n; else delete store.note[id];
-  save();paint();$('#dlg').close();
-  toast(`${id}：已儲存到期日與備註`,()=>{restore(id,prev);save();paint();});
-};
-
-// ---------- detail dialog ----------
-let dcur=null;
-function openDetail(id){
-  dcur=id; const c=BY[id];
-  $('#ddt').textContent=`${id} ${c.title}`;
-  $('#ddstat').innerHTML=`${triHTML(c)}<span class="due${late(c)?' late':''}">到期 ${esc(rocFromISO(dueISO(c)))}${late(c)?'（逾期）':''}</span><span class="w">比重 ${fmtW(c.checkpoint_weight_pct)}</span>${c.draft_uploaded&&st(c)!==2?(c.review?'<span class="bdg draft">已附執行成果報告（驗收佐證待補）</span>':'<span class="bdg draft">進度稿已上傳</span>'):''}`;
-  $('#ddbody').innerHTML=detailHTML(c);
-  if(!$('#dd').open)$('#dd').showModal();
+function detail(){
+  const c=BY[cur], d=c.drive, a=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
+  $('#ddt').innerHTML=`<b>${c.id}</b>${esc(c.title)}`;
+  $('#ddb').innerHTML=`<div class="now">${pick(c,'x')}${timing(c)}</div>
+  <dl class="facts">${a('到期日',roc(due(c))+(store.due[c.id]?`（原定 ${esc(c.due_date)}）`:''))}${a('預定執行期',`${esc(c.phase_span.start)}–${esc(c.phase_span.end)}`)}${a('比重',c.checkpoint_weight_pct+'%')}${a('主責單位',esc(c.lead_unit||'—'))}${a('協同單位',esc(c.cooperating_units||'—'))}${a('對應工作項目',esc(c.work_item_id+' '+c.work_item_name))}</dl>
+  ${review(c)}${sec('應備查核資料',c.required_evidence)}${sec('驗收標準',c.acceptance)}${sec('量化／應用指標',c.indicators)}${sec('查核內容及成果績效概述',c.description)}
+  <section><h3>雲端佐證（115/12/18 盤點，共 ${d.file_count_recursive} 個檔案）</h3>${d.folder_link?`<p><a href="${esc(d.folder_link)}" target="_blank" rel="noopener">${esc(d.folder_name)}</a></p>`:''}${d.subfolders.length?`<p class="sm">子資料夾：${d.subfolders.map(s=>`<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.relative_path)}</a>`).join('、')}</p>`:''}
+  ${d.files.length?`<ul class="fl" style="margin-top:10px">${d.files.map(f=>`<li><a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.relative_path)}</a><small>${esc(c.review&&f.kind==='進度稿'?'執行成果報告（檔名寫進度稿）':f.kind)}，修改 ${esc(f.modified_roc)}（台北時間）</small></li>`).join('')}</ul>`:`<p class="sm">目前沒有檔案${d.in_evidence_root?'':'（此資料夾不在 115/12/18 盤點的佐證資料夾內，位於期末審查路徑下）'}。</p>`}</section>
+  ${sec('甘特圖備註',c.source_note)}
+  <form class="f" id="df"><h3>調整到期日與備註</h3><label>自訂到期日（原定 ${esc(c.due_date)}）<input type="date" id="ddue" value="${due(c)}"></label><label>備註<textarea id="dnote" rows="3" maxlength="500">${esc(note(c))}</textarea></label><div><button class="btn pri">儲存</button><button class="btn" type="button" id="dclr">恢復原到期日</button></div></form>`;
 }
+function open(id){cur=id;detail();const d=$('#dd');if(!d.open)d.showModal();d.scrollTop=0;history.replaceState(null,'','#'+id);tipOff();}
+$('#dd').addEventListener('close',()=>{document.body.append($('#toast'));history.replaceState(null,'',location.pathname+location.search);const b=cur&&document.getElementById('nm-'+cur);cur=null;if(b)b.focus({preventScroll:true});});
+$('#dd').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 $('#ddx').onclick=()=>$('#dd').close();
-$('#ddedit').onclick=()=>{$('#dd').close();openEdit(dcur);};
+const step=n=>{const o=[...CP].sort(view==='mon'?byDue:()=>0);open(o[(o.findIndex(c=>c.id===cur)+n+o.length)%o.length].id);};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 
-// ---------- tabs ----------
-let tab='s';
-function setTab(t){tab=t;$('#views');$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('#vs').hidden=t!=='s';$('#vg').hidden=t!=='g';$('#vt').hidden=t!=='t';}
-$('#tabs').onclick=ev=>{const b=ev.target.closest('[data-tab]');if(b)setTab(b.dataset.tab);};
-
-// ---------- events ----------
-document.addEventListener('click',ev=>{
-  const s=ev.target.closest('[data-set]'); if(s){setStatus(s.dataset.set,+s.dataset.v); if($('#dd').open&&dcur)openDetail(dcur); return;}
-  const o=ev.target.closest('[data-open]'); if(o){const id=o.dataset.open; openSet.has(id)?openSet.delete(id):openSet.add(id); list(); return;}
-  const e=ev.target.closest('[data-edit]'); if(e){openEdit(e.dataset.edit); return;}
-  const d=ev.target.closest('[data-detail]'); if(d){openDetail(d.dataset.detail); return;}
-  const g=ev.target.closest('[data-grp]'); if(g){grp=g.dataset.grp; $$('[data-grp]').forEach(b=>b.setAttribute('aria-pressed',b===g)); list(); return;}
-  const cp=ev.target.closest('[data-copy]'); if(cp){copyText(monthText(cp.dataset.copy)); return;}
-});
-document.addEventListener('change',ev=>{
-  const k=ev.target.closest('[data-ck]'); if(!k)return;
-  const c=BY[k.dataset.ck];
-  if(k.checked)setStatus(c.id,2);
-  else setStatus(c.id,c.initial_status===2?1:c.initial_status);
-});
-function refilter(){
-  const on=filterOn();
-  const n=CP.filter(match).length;
-  $('#finfo').hidden=!on; $('#finfo').textContent=on?`符合條件：${n} / ${CP.length} 個查核點`:'';
-  paint();
+// ---------- 異動 ----------
+let tt;
+function toast(m,undo){const t=$('#toast');($('#dd').open?$('#dd'):document.body).append(t);t.firstChild.textContent=m;t.lastChild.hidden=!undo;t.lastChild.onclick=()=>{t.hidden=true;undo&&undo();};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000);}
+const snap=()=>JSON.parse(JSON.stringify(store)), back=b=>()=>{store=b;save();paint();};
+function setStatus(id,v){const c=BY[id], old=st(c);if(old===v)return;const b=snap();if(v===c.initial_status)delete store.status[id];else store.status[id]=v;save();paint();toast(`${id}：${S[old]} → ${S[v]}`,back(b));}
+document.addEventListener('submit',e=>{if(e.target.id!=='df')return;e.preventDefault();const c=BY[cur],b=snap(),d=$('#ddue').value,n=$('#dnote').value.trim();
+  if(d&&d!==c.due_iso)store.due[c.id]=d;else delete store.due[c.id];if(n)store.note[c.id]=n;else delete store.note[c.id];save();paint();toast(`${c.id}：已儲存到期日與備註`,back(b));});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.ck){const c=BY[t.dataset.ck];setStatus(c.id,t.checked?2:c.initial_status===2?1:c.initial_status);}
+  else if(t.dataset.set)setStatus(t.dataset.set,+t.value);
+  else if(t.id==='fc')paint();});
+$('#fq').oninput=()=>paint();
+function goList(){const r=$('.bar').getBoundingClientRect();if(r.top>innerHeight*.75)$('.bar').scrollIntoView({block:'start'});}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+  if($('#menu').open&&!q('#menu summary'))$('#menu').open=false;
+  if(b=q('[data-open]'))open(b.dataset.open);
+  else if(b=q('[data-fs]')){fs=fs===b.dataset.fs?'':b.dataset.fs;paint();}
+  else if(b=q('[data-cat]')){$('#fc').value=$('#fc').value===b.dataset.cat?'':b.dataset.cat;paint();goList();}
+  else if(b=q('[data-view]')){view=b.dataset.view;paint();}
+  else if(b=q('[data-copy]'))copy(monthText(b.dataset.copy));
+  else if(q('#fx')){fs='';$('#fc').value='';$('#fq').value='';paint();}
+  else if(q('#dclr'))$('#ddue').value=BY[cur].due_iso;});
+function monthText(m){
+  const cs=CP.filter(c=>mk(due(c))===m&&match(c)).sort(byDue), as=D.admin_milestones.filter(a=>a.month===m), [y,mm]=m.split('/');
+  return [`【海安補助案】${y}/${p2(mm)} 到期清單`,...cs.map(c=>`　${st(c)===2?'✓':'□'} ${c.id} ${c.title}｜${S[st(c)]}${c.draft_uploaded&&st(c)!==2?(c.review?'（已附執行成果報告，驗收佐證待補）':'（進度稿已上傳）'):''}｜到期 ${roc(due(c))}${late(c)?'｜逾期':''}`),...as.map(a=>`　${a.done?'✓':'◆'} ${a.id}｜${a.status_text}｜${a.due_date}`)].join('\n');
 }
-['fc','fs'].forEach(i=>$('#'+i).onchange=refilter);
-$('#fq').oninput=refilter;
-$('#fx').onclick=()=>{$('#fc').value='';$('#fs').value='';$('#fq').value='';refilter();};
+async function copy(t){let ok=true;try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch(_){ok=false;}a.remove();}toast(ok?'已複製，可以貼到 Lark':'無法複製，請改用截圖');}
 
-// ---------- export / import / reset ----------
+// ---------- 提示 ----------
+const tip=$('#tip'), tipOff=()=>{tip.hidden=true;};
+function tipOn(e){
+  const b=e.target.closest&&e.target.closest('[data-tip],[data-adm]'); if(!b)return tipOff();
+  if(b.dataset.tip){const c=BY[b.dataset.tip];tip.innerHTML=`<b>${c.id} ${esc(c.title)}</b>${label(c)}・${roc(due(c))} 到期${st(c)===2||late(c)?'':'・'+left(c)}${c.review&&st(c)!==2?`<br>待補：${esc(c.review.short)}`:''}`;}
+  else{const a=D.admin_milestones[b.dataset.adm];tip.innerHTML=`<b>${esc(a.id)}</b>${esc(a.due_date)}<br>${esc(a.status_text)}`;}
+  tip.hidden=false;const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+'px';
+}
+document.addEventListener('pointerover',tipOn);document.addEventListener('focusin',tipOn);addEventListener('scroll',tipOff,{passive:true,capture:true});
+
+// ---------- 匯出／匯入／重設 ----------
 $('#exp').onclick=()=>{
-  const status={}; CP.forEach(c=>status[c.id]=st(c));
+  const status={};CP.forEach(c=>status[c.id]=st(c));
   const out={app:'haian-checkpoint-progress',version:1,exported_at:new Date().toISOString(),baseline:'115/12/18',data:{status,due:{...store.due},note:{...store.note}}};
-  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`海安補助案_查核點進度_${isoToday().replace(/-/g,'')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  toast('已匯出進度 JSON');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download=`海安補助案_查核點進度_${isoToday().replace(/-/g,'')}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('已匯出進度 JSON');
 };
 $('#imp').onclick=()=>$('#impf').click();
-$('#impf').onchange=async ev=>{
-  const f=ev.target.files[0]; ev.target.value=''; if(!f)return;
-  try{const o=JSON.parse(await f.text()); const c=clean(o); if(!c||!Object.keys(c.status).length&&!Object.keys(c.due).length&&!Object.keys(c.note).length)throw 0;
-    const before=JSON.parse(JSON.stringify(store)); store=c; save(); paint(); toast('已匯入進度 JSON',()=>{store=before;save();paint();});
-  }catch(e){toast('匯入失敗：檔案不是這個網站匯出的進度 JSON');}
-};
-$('#rst').onclick=()=>{
-  if(!confirm('要重設為 115/12/18 初始盤點嗎？這個瀏覽器裡的勾選、自訂到期日與備註都會清除。'))return;
-  const before=JSON.parse(JSON.stringify(store)); store={status:{},due:{},note:{}}; save(); paint();
-  toast('已重設為 12/18 初始盤點',()=>{store=before;save();paint();});
-};
+$('#impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const c=clean(JSON.parse(await f.text()));if(!c||!['status','due','note'].some(k=>Object.keys(c[k]).length))throw 0;const b=snap();store=c;save();paint();toast('已匯入進度 JSON',back(b));}catch(_){toast('匯入失敗：檔案不是這個網站匯出的進度 JSON');}};
+$('#rst').onclick=()=>{if(!confirm('要重設為 115/12/18 初始盤點嗎？這個瀏覽器裡的勾選、自訂到期日與備註都會清除。'))return;const b=snap();store={status:{},due:{},note:{}};save();paint();toast('已重設為 12/18 初始盤點',back(b));};
 
-// ---------- paint ----------
-function paint(){summary();msg();list();schedule();timeline();if($('#dd').open&&dcur)openDetail(dcur);}
-setTab('s');
+// ---------- 繪製 ----------
+function paint(){const id=document.activeElement&&document.activeElement.id;head();map();list();table();if(cur)detail();const n=id&&document.getElementById(id);if(n&&n!==document.activeElement)n.focus({preventScroll:true});tipOff();}
 paint();
+{const w=$('#mapw');w.scrollLeft=(w.scrollWidth-34)*xm(today)/N-w.clientWidth*.4;}
+const go=()=>{const h=location.hash.slice(1);if(BY[h]&&h!==cur)open(h);};go();addEventListener('hashchange',go);
 setInterval(()=>{const t=isoToday();if(t!==today){today=t;paint();}},60000);
-window.addEventListener('storage',ev=>{if(ev.key===KEY){try{store=clean(JSON.parse(ev.newValue||'{}'))||{status:{},due:{},note:{}};}catch(e){}paint();}});
+addEventListener('storage',e=>{if(e.key===KEY){try{store=clean(JSON.parse(e.newValue||'{}'))||{status:{},due:{},note:{}};}catch(_){}paint();}});
 })();
-
 </script>
 </body>
 </html>
